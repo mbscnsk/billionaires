@@ -13,5 +13,5 @@ for (const [k, p] of Object.entries(plans)) {
     daysTrain: p.daysTrain.map(menu),
   };
 }
-writeFileSync(new URL("../supabase/functions/send-reminders/plans_min.json", import.meta.url), JSON.stringify(out));
+writeFileSync(new URL("../supabase/functions/_shared/plans_min.json", import.meta.url), JSON.stringify(out));
 console.log("ok");

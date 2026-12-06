@@ -18,6 +18,7 @@ import Supplements from "./pages/Supplements";
 import Stats from "./pages/Stats";
 import Profile from "./pages/Profile";
 import More, { Water } from "./pages/More";
+import { WaterBadge } from "./components/QuickWater";
 import { Login, PickPlan } from "./pages/Login";
 import { useEffect } from "react";
 
@@ -81,6 +82,7 @@ function Shell() {
           </NavLink>
         ))}
       </nav>
+      <WaterBadge />
       <ToastHost />
     </div>
   );

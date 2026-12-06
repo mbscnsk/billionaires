@@ -1,3 +1,7 @@
 # Функция уведомлений защищена своим секретом (x-cron-secret), JWT не нужен
 [functions.send-reminders]
 verify_jwt = false
+
+# Быстрая запись воды из «Команд» iPhone и кнопок уведомлений: защищена личным ключом в ссылке
+[functions.quick-log]
+verify_jwt = false

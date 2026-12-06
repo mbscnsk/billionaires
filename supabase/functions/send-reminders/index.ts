@@ -2,7 +2,7 @@
 // Время — норильское (Asia/Krasnoyarsk). Запускается по расписанию pg_cron.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
-import PLANS from "./plans_min.json" with { type: "json" };
+import PLANS from "../_shared/plans_min.json" with { type: "json" };
 
 const TZ = "Asia/Krasnoyarsk";
 const WINDOW = 5; // минут — шаг запуска
@@ -51,7 +51,9 @@ Deno.serve(async (req) => {
     if (training) for (let i = 0; i < 7 && wIdx < 0; i++) wIdx = workoutDays.indexOf((wd + i) % 7);
     if (training && wIdx < 0) wIdx = 0;
     const day = (training ? plan.daysTrain : plan.days)[dayIdx];
-    const msgs: { kind: string; slot: string; title: string; body: string; url: string }[] = [];
+    const msgs: { kind: string; slot: string; title: string; body: string; url: string; badge?: number; quick?: string }[] = [];
+    // Личная ссылка быстрой записи воды — для кнопок «Выпил(а)» в уведомлении
+    const quick = pr.quick_token ? `${Deno.env.get("SUPABASE_URL")}/functions/v1/quick-log?t=${pr.quick_token}` : undefined;
 
     const diary = async () => (await sb.from("diary").select("meal,kcal").eq("user_id", pr.id).eq("date", date)).data ?? [];
     const water = async () => ((await sb.from("water").select("ml").eq("user_id", pr.id).eq("date", date)).data ?? []).reduce((a: number, r: any) => a + r.ml, 0);
@@ -67,7 +69,8 @@ Deno.serve(async (req) => {
     if (s.water?.on && min >= toMin(s.water.from) && min <= toMin(s.water.to) && (min - toMin(s.water.from)) % s.water.everyMin < WINDOW) {
       const w = await water();
       const goal = plan.waterMl + (training ? plan.waterTrainingMl : 0);
-      if (w < goal) msgs.push({ kind: "water", slot: String(Math.floor(min / WINDOW)), title: "Стакан воды 💧", body: `Сегодня ${w} из ${goal} мл`, url: "/water" });
+      const left = Math.ceil((goal - w) / 250);
+      if (w < goal) msgs.push({ kind: "water", slot: String(Math.floor(min / WINDOW)), title: "Стакан воды 💧", body: `Сегодня ${w} из ${goal} мл, осталось ${left} стак.`, url: "/water", badge: left, quick });
     }
     // БАДы
     if (s.supps?.on) {
@@ -103,7 +106,7 @@ Deno.serve(async (req) => {
       if (error) continue;
       for (const sub of subs) {
         try {
-          await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify({ title: m.title, body: m.body, url: m.url, tag: m.kind }));
+          await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify({ title: m.title, body: m.body, url: m.url, tag: m.kind, badge: m.badge, quick: m.quick }));
           sent++;
         } catch (e: any) {
           // Подписка устарела — удаляем

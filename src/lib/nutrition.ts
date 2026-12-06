@@ -5,6 +5,8 @@ import { addDays, diffDays, iso, weekday } from "./dates";
 export type Profile = {
   id: string; name: string; plan_key: "masha" | "vitya"; sex: "f" | "m"; age: number; height: number;
   start_weight: number; goal_weight: number; start_date: string; settings: Settings;
+  /** Личный ключ для записи воды без входа в приложение (только в облаке) */
+  quick_token?: string | null;
 };
 export type Settings = {
   water: { on: boolean; from: string; to: string; everyMin: number };

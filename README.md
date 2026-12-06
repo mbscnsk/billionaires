@@ -32,7 +32,7 @@ npm run dev
 ### 1. Supabase (база и вход)
 
 1. Создать проект на https://supabase.com (регион — Frankfurt или ближайший).
-2. SQL Editor → по очереди выполнить `supabase/migrations/20261206000000_init.sql` и `supabase/migrations/20261207000000_day_mode_stretch.sql`.
+2. SQL Editor → по очереди выполнить `supabase/migrations/20261206000000_init.sql`, `supabase/migrations/20261207000000_day_mode_stretch.sql` и `supabase/migrations/20261208000000_quick_log.sql`.
 3. Settings → API: скопировать Project URL и anon key в `.env.local`:
    ```
    VITE_SUPABASE_URL=https://….supabase.co
@@ -47,7 +47,7 @@ npm run dev
    ```bash
    supabase secrets set VAPID_PUBLIC_KEY=<из .env.local> VAPID_PRIVATE_KEY=<из файла> CRON_SECRET=<придумать>
    ```
-3. Развернуть функцию: `supabase functions deploy send-reminders --no-verify-jwt`.
+3. Развернуть функции: `supabase functions deploy send-reminders --no-verify-jwt` и `supabase functions deploy quick-log --no-verify-jwt` (быстрая запись воды из «Команд» iPhone и кнопок уведомлений; защищена личным ключом в ссылке).
 4. SQL Editor → выполнить `supabase/cron.sql`, подставив адрес проекта и тот же `CRON_SECRET`.
 
 Функция каждые 5 минут смотрит настройки каждого пользователя (время по Норильску) и присылает: приёмы пищи (если ещё не записаны), воду (если норма не набрана), БАДы (если не отмечены), тренировку, взвешивание, итог дня. Тихие часы соблюдаются, повторов нет (журнал `push_log`).

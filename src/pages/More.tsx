@@ -1,4 +1,5 @@
 // Раздел «Ещё» (на телефоне) и экран воды
+import { QuickWater } from "../components/QuickWater";
 import { Link } from "react-router-dom";
 import { Icon } from "../components/ui";
 import { insert, remove, useTable } from "../lib/db";
@@ -61,6 +62,7 @@ export function Water() {
             : <div className="muted small">Пока ничего. Начните со стакана тёплой воды.</div>}
         </div>
       </div>
+      <QuickWater />
     </div>
   );
 }
