@@ -1,0 +1,3922 @@
+{
+ "masha": {
+  "key": "masha",
+  "name": "Маша",
+  "sex": "f",
+  "age": 24,
+  "height": 164,
+  "weight": 57,
+  "goalWeight": 54,
+  "finalWeight": 50,
+  "goal": "lose",
+  "kcal": 1500,
+  "p": 100,
+  "f": 50,
+  "c": 160,
+  "meals": 4,
+  "waterMl": 1700,
+  "waterTrainingMl": 500,
+  "days": [
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B0"
+      ],
+      "items": [
+       {
+        "key": "oats",
+        "amount": 60
+       },
+       {
+        "key": "milk",
+        "amount": 210
+       },
+       {
+        "key": "banana",
+        "amount": 75
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       }
+      ],
+      "kcal": 560,
+      "p": 24.2,
+      "f": 22.4,
+      "c": 64.0
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L0"
+      ],
+      "items": [
+       {
+        "key": "pumpkin",
+        "amount": 170
+       },
+       {
+        "key": "carrot",
+        "amount": 50
+       },
+       {
+        "key": "potato",
+        "amount": 55
+       },
+       {
+        "key": "scream",
+        "amount": 5
+       },
+       {
+        "key": "chicken",
+        "amount": 120
+       },
+       {
+        "key": "buck",
+        "amount": 60
+       },
+       {
+        "key": "oil",
+        "amount": 6
+       }
+      ],
+      "kcal": 480,
+      "p": 39.5,
+      "f": 11.2,
+      "c": 54.8
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S1"
+      ],
+      "items": [
+       {
+        "key": "yogurt",
+        "amount": 210
+       },
+       {
+        "key": "banana",
+        "amount": 80
+       }
+      ],
+      "kcal": 203,
+      "p": 10.2,
+      "f": 4.4,
+      "c": 30.5
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D3"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 100
+       },
+       {
+        "key": "pumpkin",
+        "amount": 170
+       },
+       {
+        "key": "cucumber",
+        "amount": 105
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 257,
+      "p": 26.5,
+      "f": 11.9,
+      "c": 10.4
+     }
+    ],
+    "kcal": 1501,
+    "p": 100.5,
+    "f": 49.8,
+    "c": 159.6
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B1"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 45
+       },
+       {
+        "key": "zucchini",
+        "amount": 120
+       },
+       {
+        "key": "bread",
+        "amount": 60
+       },
+       {
+        "key": "cheese",
+        "amount": 20
+       },
+       {
+        "key": "walnut",
+        "amount": 10
+       }
+      ],
+      "kcal": 490,
+      "p": 28.4,
+      "f": 24.7,
+      "c": 36.5
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L1"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 120
+       },
+       {
+        "key": "rice",
+        "amount": 60
+       },
+       {
+        "key": "zucchini",
+        "amount": 150
+       },
+       {
+        "key": "carrot",
+        "amount": 75
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 436,
+      "p": 25.0,
+      "f": 11.0,
+      "c": 59.4
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S2"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 110
+       },
+       {
+        "key": "berries",
+        "amount": 110
+       }
+      ],
+      "kcal": 163,
+      "p": 20.8,
+      "f": 2.6,
+      "c": 13.5
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D4"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 120
+       },
+       {
+        "key": "potato",
+        "amount": 250
+       },
+       {
+        "key": "beet",
+        "amount": 110
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 411,
+      "p": 25.8,
+      "f": 11.8,
+      "c": 50.4
+     }
+    ],
+    "kcal": 1500,
+    "p": 100.0,
+    "f": 50.1,
+    "c": 159.9
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B2"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 70
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 30
+       },
+       {
+        "key": "scream",
+        "amount": 25
+       },
+       {
+        "key": "berries",
+        "amount": 120
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 445,
+      "p": 27.5,
+      "f": 21.7,
+      "c": 33.7
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L2"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 90
+       },
+       {
+        "key": "carrot",
+        "amount": 40
+       },
+       {
+        "key": "bulgur",
+        "amount": 60
+       },
+       {
+        "key": "broccoli",
+        "amount": 115
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 451,
+      "p": 32.7,
+      "f": 12.7,
+      "c": 50.7
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S3"
+      ],
+      "items": [
+       {
+        "key": "apple",
+        "amount": 200
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       }
+      ],
+      "kcal": 156,
+      "p": 11.6,
+      "f": 2.0,
+      "c": 21.6
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D5"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 90
+       },
+       {
+        "key": "cauli",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       },
+       {
+        "key": "rice",
+        "amount": 60
+       }
+      ],
+      "kcal": 443,
+      "p": 29.0,
+      "f": 12.6,
+      "c": 54.0
+     }
+    ],
+    "kcal": 1495,
+    "p": 100.9,
+    "f": 48.9,
+    "c": 160.1
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B3"
+      ],
+      "items": [
+       {
+        "key": "buck",
+        "amount": 60
+       },
+       {
+        "key": "milk",
+        "amount": 205
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "walnut",
+        "amount": 10
+       }
+      ],
+      "kcal": 430,
+      "p": 22.3,
+      "f": 17.5,
+      "c": 45.4
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L3"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 125
+       },
+       {
+        "key": "pasta",
+        "amount": 40
+       },
+       {
+        "key": "potato",
+        "amount": 110
+       },
+       {
+        "key": "carrot",
+        "amount": 45
+       },
+       {
+        "key": "bread",
+        "amount": 25
+       },
+       {
+        "key": "oil",
+        "amount": 5
+       }
+      ],
+      "kcal": 486,
+      "p": 39.2,
+      "f": 9.0,
+      "c": 60.8
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S4"
+      ],
+      "items": [
+       {
+        "key": "pear",
+        "amount": 135
+       },
+       {
+        "key": "almond",
+        "amount": 20
+       }
+      ],
+      "kcal": 185,
+      "p": 4.3,
+      "f": 11.1,
+      "c": 16.5
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D6"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 165
+       },
+       {
+        "key": "carrot",
+        "amount": 85
+       },
+       {
+        "key": "buck",
+        "amount": 55
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 402,
+      "p": 34.3,
+      "f": 12.4,
+      "c": 37.3
+     }
+    ],
+    "kcal": 1502,
+    "p": 100.1,
+    "f": 50.0,
+    "c": 159.9
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B4"
+      ],
+      "items": [
+       {
+        "key": "rice",
+        "amount": 35
+       },
+       {
+        "key": "milk",
+        "amount": 200
+       },
+       {
+        "key": "pumpkin",
+        "amount": 75
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       },
+       {
+        "key": "cottage",
+        "amount": 70
+       },
+       {
+        "key": "honey",
+        "amount": 10
+       }
+      ],
+      "kcal": 428,
+      "p": 24.2,
+      "f": 13.8,
+      "c": 52.3
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L4"
+      ],
+      "items": [
+       {
+        "key": "venison",
+        "amount": 130
+       },
+       {
+        "key": "potato",
+        "amount": 250
+       },
+       {
+        "key": "milk",
+        "amount": 60
+       },
+       {
+        "key": "beet",
+        "amount": 120
+       },
+       {
+        "key": "oil",
+        "amount": 5
+       }
+      ],
+      "kcal": 516,
+      "p": 33.9,
+      "f": 18.1,
+      "c": 54.1
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S5"
+      ],
+      "items": [
+       {
+        "key": "kefir",
+        "amount": 280
+       },
+       {
+        "key": "prunes",
+        "amount": 10
+       }
+      ],
+      "kcal": 135,
+      "p": 8.6,
+      "f": 2.9,
+      "c": 16.9
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D0"
+      ],
+      "items": [
+       {
+        "key": "salmon",
+        "amount": 130
+       },
+       {
+        "key": "rice",
+        "amount": 30
+       },
+       {
+        "key": "broccoli",
+        "amount": 110
+       },
+       {
+        "key": "carrot",
+        "amount": 110
+       },
+       {
+        "key": "oil",
+        "amount": 6
+       }
+      ],
+      "kcal": 415,
+      "p": 33.2,
+      "f": 15.2,
+      "c": 37.0
+     }
+    ],
+    "kcal": 1494,
+    "p": 100.0,
+    "f": 50.0,
+    "c": 160.4
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B5"
+      ],
+      "items": [
+       {
+        "key": "bread",
+        "amount": 60
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       },
+       {
+        "key": "cucumber",
+        "amount": 80
+       },
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 492,
+      "p": 32.9,
+      "f": 24.5,
+      "c": 33.7
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L5"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 120
+       },
+       {
+        "key": "buck",
+        "amount": 60
+       },
+       {
+        "key": "cauli",
+        "amount": 115
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 386,
+      "p": 29.6,
+      "f": 12.0,
+      "c": 39.1
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S6"
+      ],
+      "items": [
+       {
+        "key": "yogurt",
+        "amount": 175
+       },
+       {
+        "key": "oats",
+        "amount": 25
+       },
+       {
+        "key": "berries",
+        "amount": 60
+       }
+      ],
+      "kcal": 220,
+      "p": 11.1,
+      "f": 5.3,
+      "c": 31.1
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D1"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 90
+       },
+       {
+        "key": "rice",
+        "amount": 55
+       },
+       {
+        "key": "zucchini",
+        "amount": 270
+       },
+       {
+        "key": "oil",
+        "amount": 5
+       }
+      ],
+      "kcal": 401,
+      "p": 26.5,
+      "f": 7.9,
+      "c": 56.2
+     }
+    ],
+    "kcal": 1499,
+    "p": 100.3,
+    "f": 49.8,
+    "c": 160.0
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B6"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 75
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 35
+       },
+       {
+        "key": "banana",
+        "amount": 115
+       },
+       {
+        "key": "yogurt",
+        "amount": 100
+       }
+      ],
+      "kcal": 457,
+      "p": 30.8,
+      "f": 12.2,
+      "c": 55.0
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L6"
+      ],
+      "items": [
+       {
+        "key": "lentil",
+        "amount": 50
+       },
+       {
+        "key": "carrot",
+        "amount": 45
+       },
+       {
+        "key": "potato",
+        "amount": 140
+       },
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "bread",
+        "amount": 30
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 557,
+      "p": 41.5,
+      "f": 14.0,
+      "c": 66.3
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S0"
+      ],
+      "items": [
+       {
+        "key": "kefir",
+        "amount": 150
+       },
+       {
+        "key": "crisp",
+        "amount": 25
+       }
+      ],
+      "kcal": 135,
+      "p": 7.2,
+      "f": 2.1,
+      "c": 20.2
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D2"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 60
+       },
+       {
+        "key": "spinach",
+        "amount": 75
+       },
+       {
+        "key": "bread",
+        "amount": 30
+       },
+       {
+        "key": "oil",
+        "amount": 7
+       }
+      ],
+      "kcal": 352,
+      "p": 20.5,
+      "f": 21.5,
+      "c": 18.6
+     }
+    ],
+    "kcal": 1501,
+    "p": 100.1,
+    "f": 49.8,
+    "c": 160.1
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B3"
+      ],
+      "items": [
+       {
+        "key": "buck",
+        "amount": 60
+       },
+       {
+        "key": "milk",
+        "amount": 210
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 465,
+      "p": 23.3,
+      "f": 20.6,
+      "c": 46.2
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L4"
+      ],
+      "items": [
+       {
+        "key": "venison",
+        "amount": 130
+       },
+       {
+        "key": "potato",
+        "amount": 250
+       },
+       {
+        "key": "milk",
+        "amount": 55
+       },
+       {
+        "key": "beet",
+        "amount": 110
+       },
+       {
+        "key": "oil",
+        "amount": 5
+       }
+      ],
+      "kcal": 509,
+      "p": 33.6,
+      "f": 18.0,
+      "c": 53.0
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S5"
+      ],
+      "items": [
+       {
+        "key": "kefir",
+        "amount": 280
+       },
+       {
+        "key": "prunes",
+        "amount": 15
+       }
+      ],
+      "kcal": 147,
+      "p": 8.7,
+      "f": 2.9,
+      "c": 19.8
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D1"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 130
+       },
+       {
+        "key": "rice",
+        "amount": 35
+       },
+       {
+        "key": "zucchini",
+        "amount": 275
+       },
+       {
+        "key": "oil",
+        "amount": 5
+       }
+      ],
+      "kcal": 378,
+      "p": 34.7,
+      "f": 8.5,
+      "c": 40.8
+     }
+    ],
+    "kcal": 1499,
+    "p": 100.3,
+    "f": 50.0,
+    "c": 159.8
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B4"
+      ],
+      "items": [
+       {
+        "key": "rice",
+        "amount": 45
+       },
+       {
+        "key": "milk",
+        "amount": 180
+       },
+       {
+        "key": "pumpkin",
+        "amount": 95
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       },
+       {
+        "key": "cottage",
+        "amount": 100
+       },
+       {
+        "key": "honey",
+        "amount": 10
+       }
+      ],
+      "kcal": 489,
+      "p": 29.9,
+      "f": 14.2,
+      "c": 61.1
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L5"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 125
+       },
+       {
+        "key": "buck",
+        "amount": 55
+       },
+       {
+        "key": "cauli",
+        "amount": 160
+       },
+       {
+        "key": "oil",
+        "amount": 7
+       }
+      ],
+      "kcal": 369,
+      "p": 30.9,
+      "f": 10.0,
+      "c": 38.1
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S6"
+      ],
+      "items": [
+       {
+        "key": "yogurt",
+        "amount": 190
+       },
+       {
+        "key": "oats",
+        "amount": 30
+       },
+       {
+        "key": "berries",
+        "amount": 55
+       }
+      ],
+      "kcal": 244,
+      "p": 12.4,
+      "f": 5.8,
+      "c": 34.6
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D2"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 70
+       },
+       {
+        "key": "spinach",
+        "amount": 100
+       },
+       {
+        "key": "bread",
+        "amount": 45
+       },
+       {
+        "key": "cheese",
+        "amount": 15
+       },
+       {
+        "key": "oil",
+        "amount": 2
+       }
+      ],
+      "kcal": 396,
+      "p": 27.0,
+      "f": 19.7,
+      "c": 26.3
+     }
+    ],
+    "kcal": 1499,
+    "p": 100.2,
+    "f": 49.8,
+    "c": 160.2
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B5"
+      ],
+      "items": [
+       {
+        "key": "bread",
+        "amount": 55
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       },
+       {
+        "key": "cucumber",
+        "amount": 75
+       },
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "walnut",
+        "amount": 10
+       }
+      ],
+      "kcal": 446,
+      "p": 31.7,
+      "f": 21.4,
+      "c": 30.7
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L6"
+      ],
+      "items": [
+       {
+        "key": "lentil",
+        "amount": 20
+       },
+       {
+        "key": "carrot",
+        "amount": 40
+       },
+       {
+        "key": "potato",
+        "amount": 120
+       },
+       {
+        "key": "chicken",
+        "amount": 90
+       },
+       {
+        "key": "bread",
+        "amount": 30
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 434,
+      "p": 31.5,
+      "f": 13.3,
+      "c": 46.8
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S0"
+      ],
+      "items": [
+       {
+        "key": "kefir",
+        "amount": 205
+       },
+       {
+        "key": "crisp",
+        "amount": 30
+       }
+      ],
+      "kcal": 172,
+      "p": 9.4,
+      "f": 2.8,
+      "c": 25.3
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D3"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 90
+       },
+       {
+        "key": "pumpkin",
+        "amount": 150
+       },
+       {
+        "key": "cucumber",
+        "amount": 105
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       },
+       {
+        "key": "rice",
+        "amount": 60
+       }
+      ],
+      "kcal": 448,
+      "p": 28.0,
+      "f": 12.1,
+      "c": 56.9
+     }
+    ],
+    "kcal": 1500,
+    "p": 100.6,
+    "f": 49.6,
+    "c": 159.7
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B6"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 80
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 50
+       },
+       {
+        "key": "banana",
+        "amount": 80
+       },
+       {
+        "key": "yogurt",
+        "amount": 130
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 598,
+      "p": 36.8,
+      "f": 22.9,
+      "c": 59.9
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L0"
+      ],
+      "items": [
+       {
+        "key": "pumpkin",
+        "amount": 115
+       },
+       {
+        "key": "carrot",
+        "amount": 55
+       },
+       {
+        "key": "potato",
+        "amount": 45
+       },
+       {
+        "key": "scream",
+        "amount": 10
+       },
+       {
+        "key": "chicken",
+        "amount": 90
+       },
+       {
+        "key": "buck",
+        "amount": 50
+       },
+       {
+        "key": "oil",
+        "amount": 7
+       }
+      ],
+      "kcal": 412,
+      "p": 30.6,
+      "f": 11.7,
+      "c": 45.4
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S1"
+      ],
+      "items": [
+       {
+        "key": "yogurt",
+        "amount": 205
+       },
+       {
+        "key": "banana",
+        "amount": 75
+       }
+      ],
+      "kcal": 195,
+      "p": 9.9,
+      "f": 4.2,
+      "c": 29.1
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D4"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 120
+       },
+       {
+        "key": "potato",
+        "amount": 120
+       },
+       {
+        "key": "beet",
+        "amount": 70
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 294,
+      "p": 22.6,
+      "f": 11.3,
+      "c": 25.7
+     }
+    ],
+    "kcal": 1499,
+    "p": 99.9,
+    "f": 50.1,
+    "c": 160.1
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B0"
+      ],
+      "items": [
+       {
+        "key": "oats",
+        "amount": 60
+       },
+       {
+        "key": "milk",
+        "amount": 210
+       },
+       {
+        "key": "banana",
+        "amount": 120
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       }
+      ],
+      "kcal": 604,
+      "p": 24.9,
+      "f": 22.5,
+      "c": 73.8
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L1"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 120
+       },
+       {
+        "key": "rice",
+        "amount": 60
+       },
+       {
+        "key": "zucchini",
+        "amount": 165
+       },
+       {
+        "key": "carrot",
+        "amount": 80
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 441,
+      "p": 25.1,
+      "f": 11.1,
+      "c": 60.5
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S2"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 90
+       },
+       {
+        "key": "berries",
+        "amount": 120
+       }
+      ],
+      "kcal": 147,
+      "p": 17.3,
+      "f": 2.3,
+      "c": 13.8
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D5"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 90
+       },
+       {
+        "key": "cauli",
+        "amount": 260
+       },
+       {
+        "key": "cheese",
+        "amount": 20
+       },
+       {
+        "key": "oil",
+        "amount": 8
+       }
+      ],
+      "kcal": 308,
+      "p": 33.3,
+      "f": 13.9,
+      "c": 11.3
+     }
+    ],
+    "kcal": 1499,
+    "p": 100.6,
+    "f": 49.7,
+    "c": 159.3
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B1"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 60
+       },
+       {
+        "key": "zucchini",
+        "amount": 140
+       },
+       {
+        "key": "bread",
+        "amount": 60
+       },
+       {
+        "key": "walnut",
+        "amount": 10
+       }
+      ],
+      "kcal": 445,
+      "p": 23.3,
+      "f": 21.6,
+      "c": 38.1
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L2"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 95
+       },
+       {
+        "key": "carrot",
+        "amount": 65
+       },
+       {
+        "key": "bulgur",
+        "amount": 60
+       },
+       {
+        "key": "broccoli",
+        "amount": 200
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 494,
+      "p": 36.6,
+      "f": 13.2,
+      "c": 56.9
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S3"
+      ],
+      "items": [
+       {
+        "key": "apple",
+        "amount": 195
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       }
+      ],
+      "kcal": 153,
+      "p": 11.6,
+      "f": 2.0,
+      "c": 21.1
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D6"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 120
+       },
+       {
+        "key": "carrot",
+        "amount": 135
+       },
+       {
+        "key": "buck",
+        "amount": 60
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 411,
+      "p": 28.4,
+      "f": 13.2,
+      "c": 43.6
+     }
+    ],
+    "kcal": 1504,
+    "p": 99.9,
+    "f": 49.9,
+    "c": 159.7
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B2"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 90
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 35
+       },
+       {
+        "key": "scream",
+        "amount": 20
+       },
+       {
+        "key": "berries",
+        "amount": 80
+       },
+       {
+        "key": "walnut",
+        "amount": 10
+       }
+      ],
+      "kcal": 427,
+      "p": 30.4,
+      "f": 18.7,
+      "c": 33.1
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L3"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 90
+       },
+       {
+        "key": "pasta",
+        "amount": 35
+       },
+       {
+        "key": "potato",
+        "amount": 85
+       },
+       {
+        "key": "carrot",
+        "amount": 50
+       },
+       {
+        "key": "bread",
+        "amount": 40
+       },
+       {
+        "key": "oil",
+        "amount": 3
+       }
+      ],
+      "kcal": 430,
+      "p": 31.2,
+      "f": 6.6,
+      "c": 60.2
+     },
+     {
+      "meal": "Перекус",
+      "dishes": [
+       "S4"
+      ],
+      "items": [
+       {
+        "key": "pear",
+        "amount": 195
+       },
+       {
+        "key": "almond",
+        "amount": 20
+       }
+      ],
+      "kcal": 213,
+      "p": 4.5,
+      "f": 11.3,
+      "c": 22.7
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D0"
+      ],
+      "items": [
+       {
+        "key": "salmon",
+        "amount": 130
+       },
+       {
+        "key": "rice",
+        "amount": 40
+       },
+       {
+        "key": "broccoli",
+        "amount": 130
+       },
+       {
+        "key": "carrot",
+        "amount": 85
+       },
+       {
+        "key": "oil",
+        "amount": 4
+       }
+      ],
+      "kcal": 430,
+      "p": 34.1,
+      "f": 13.3,
+      "c": 44.2
+     }
+    ],
+    "kcal": 1500,
+    "p": 100.2,
+    "f": 49.9,
+    "c": 160.1
+   }
+  ],
+  "workouts": [
+   {
+    "key": "A",
+    "title": "А — ноги и ягодицы",
+    "exercises": [
+     {
+      "name": "Приседания с гантелью у груди",
+      "reps": "12–15"
+     },
+     {
+      "name": "Ягодичный мост с гантелью",
+      "reps": "15"
+     },
+     {
+      "name": "Выпады назад попеременно",
+      "reps": "10 на ногу"
+     },
+     {
+      "name": "Отведение ноги лёжа на боку с утяжелителем",
+      "reps": "15 на ногу"
+     },
+     {
+      "name": "«Мёртвый жук»",
+      "reps": "10 на сторону"
+     },
+     {
+      "name": "Планка на предплечьях",
+      "reps": "20–40 секунд"
+     }
+    ]
+   },
+   {
+    "key": "B",
+    "title": "Б — верх тела и мышцы кора",
+    "exercises": [
+     {
+      "name": "Тяга гантели в наклоне одной рукой",
+      "reps": "12 на руку"
+     },
+     {
+      "name": "Жим гантелей лёжа на полу",
+      "reps": "12"
+     },
+     {
+      "name": "Жим гантелей стоя вверх",
+      "reps": "10–12"
+     },
+     {
+      "name": "Разведение гантелей в наклоне",
+      "reps": "12–15"
+     },
+     {
+      "name": "Отжимания с колен",
+      "reps": "8–12"
+     },
+     {
+      "name": "Боковая планка на предплечье",
+      "reps": "15–30 секунд на сторону"
+     }
+    ]
+   },
+   {
+    "key": "C",
+    "title": "В — всё тело с акцентом на ягодицы",
+    "exercises": [
+     {
+      "name": "Румынская тяга с гантелями",
+      "reps": "12"
+     },
+     {
+      "name": "Сумо-приседания с гантелью",
+      "reps": "15"
+     },
+     {
+      "name": "Ягодичный мост на одной ноге",
+      "reps": "10 на ногу"
+     },
+     {
+      "name": "Махи ногой назад на четвереньках с утяжелителем",
+      "reps": "15 на ногу"
+     },
+     {
+      "name": "«Супермен»",
+      "reps": "12"
+     },
+     {
+      "name": "Боковые шаги в полуприседе с утяжелителями",
+      "reps": "12 шагов в каждую сторону"
+     }
+    ]
+   }
+  ],
+  "progression": [
+   {
+    "weeks": "1–2",
+    "sets": "2",
+    "rest": "90 с",
+    "note": "Учимся технике. Вес гантелей — такой, чтобы последние 2–3 повтора давались с усилием, но без потери техники. Выпады — без гантелей."
+   },
+   {
+    "weeks": "3–4",
+    "sets": "3",
+    "rest": "75 с",
+    "note": "Добавляем третий подход. Выпады — с лёгкими гантелями."
+   },
+   {
+    "weeks": "5–6",
+    "sets": "3",
+    "rest": "60 с",
+    "note": "Прибавляем 2–3 повтора или 1–2 кг. В конце тренировки — 10 минут лёгкого кардио."
+   },
+   {
+    "weeks": "7–8",
+    "sets": "3–4",
+    "rest": "60 с",
+    "note": "Медленное опускание (3 секунды вниз), пауза внизу 1 секунда. Упражнения 1+2 и 3+4 выполняем парами без отдыха между ними."
+   }
+  ],
+  "week": [
+   {
+    "day": "Понедельник",
+    "what": "Тренировка А, 40–45 минут"
+   },
+   {
+    "day": "Вторник",
+    "what": "Лёгкое кардио дома или прогулка, 30 минут"
+   },
+   {
+    "day": "Среда",
+    "what": "Тренировка Б, 40–45 минут"
+   },
+   {
+    "day": "Четверг",
+    "what": "Отдых, растяжка 15 минут"
+   },
+   {
+    "day": "Пятница",
+    "what": "Тренировка В, 40–45 минут"
+   },
+   {
+    "day": "Суббота",
+    "what": "Кардио или долгая прогулка, 40 минут"
+   },
+   {
+    "day": "Воскресенье",
+    "what": "Отдых"
+   }
+  ],
+  "water": [
+   {
+    "time": "07:30",
+    "what": "Стакан тёплой воды сразу после пробуждения",
+    "ml": 250
+   },
+   {
+    "time": "08:00",
+    "what": "Завтрак — чай или кофе с молоком после еды, не натощак",
+    "ml": 0
+   },
+   {
+    "time": "10:00",
+    "what": "Вода",
+    "ml": 250
+   },
+   {
+    "time": "11:30",
+    "what": "Вода",
+    "ml": 200
+   },
+   {
+    "time": "13:00",
+    "what": "Обед — запивать не нужно, небольшой глоток можно",
+    "ml": 0
+   },
+   {
+    "time": "14:30",
+    "what": "Вода (через час после обеда)",
+    "ml": 250
+   },
+   {
+    "time": "16:00",
+    "what": "Перекус и вода",
+    "ml": 200
+   },
+   {
+    "time": "17:30",
+    "what": "Вода (за 30 минут до тренировки — обязательно)",
+    "ml": 250
+   },
+   {
+    "time": "18:00–18:45",
+    "what": "Тренировка: по несколько глотков каждые 10–15 минут",
+    "ml": 400
+   },
+   {
+    "time": "19:30",
+    "what": "Ужин",
+    "ml": 0
+   },
+   {
+    "time": "21:00",
+    "what": "Вода или травяной чай (ромашка)",
+    "ml": 200
+   }
+  ],
+  "rules": [
+   "Есть 4 раза в день, каждые 3–4 часа, небольшими порциями. Не пропускать завтрак.",
+   "Способы приготовления: варить, тушить, запекать в фольге или рукаве, готовить на пару. Без жарки и корочки.",
+   "Еда тёплая — не горячая и не холодная. Кефир и йогурт достать из холодильника за 20–30 минут.",
+   "Исключить или сильно ограничить: острое, копчёное, маринады, жареное, фастфуд, газировку, алкоголь, крепкий кофе натощак, цитрусовые и кислые соки, свежий лук и чеснок, жирное мясо.",
+   "Кофе — только после еды и с молоком, не больше 1 чашки в день.",
+   "Ужин за 2–3 часа до сна, после еды не ложиться 1,5 часа.",
+   "Тренировка — через 1,5–2 часа после еды, не на полный желудок.",
+   "Соль — умеренно, до 5 г в день (чайная ложка без верха) с учётом готовых продуктов.",
+   "Крупы и макароны в меню указаны в сухом виде, мясо и рыба — в сыром. Взвешивать на кухонных весах первые 2–3 недели, потом глаз привыкнет.",
+   "Если что-то из меню вызывает дискомфорт — заменить продукт на аналог из той же группы (рис ↔ гречка, треска ↔ минтай, курица ↔ индейка) и записать.",
+   "Подозрение на гастрит стоит проверить у гастроэнтеролога: обычно назначают ФГДС (осмотр желудка) и тест на бактерию Helicobacter pylori. От результата зависит, какое питание и какие добавки вам подходят.",
+   "Это меню щадящее, но не лечебное. При обострении (боль, изжога, тошнота) переходить на протёртые блюда и идти к врачу."
+  ],
+  "doctor": [
+   "Боль в животе, изжога, тошнота, рвота, чёрный стул — сразу к врачу, не терпеть.",
+   "Вес уходит быстрее 1 кг в неделю несколько недель подряд.",
+   "Головокружения, слабость, выпадение волос, сбился менструальный цикл.",
+   "Постоянный голод, мысли о еде, срывы — это повод не ужесточать, а поднять калории и обсудить с врачом.",
+   "Вес достиг 50 кг (ИМТ 18,6) — дальше худеть не нужно, переходим на поддержание."
+  ],
+  "tests": [
+   "Общий анализ крови",
+   "Ферритин (запасы железа)",
+   "Витамин D — 25(OH)D",
+   "ТТГ (тиреотропный гормон, щитовидная железа)",
+   "Консультация гастроэнтеролога: ФГДС и тест на Helicobacter pylori — по назначению"
+  ],
+  "steps": [
+   6000,
+   6000,
+   7000,
+   7000,
+   8000,
+   8000,
+   9000,
+   9000
+  ],
+  "gastritis": true
+ },
+ "vitya": {
+  "key": "vitya",
+  "name": "Витя",
+  "sex": "m",
+  "age": 32,
+  "height": 175,
+  "weight": 67,
+  "goalWeight": 67,
+  "finalWeight": 67,
+  "goal": "maintain",
+  "kcal": 2200,
+  "p": 120,
+  "f": 65,
+  "c": 285,
+  "meals": 3,
+  "waterMl": 2000,
+  "waterTrainingMl": 500,
+  "days": [
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B0"
+      ],
+      "items": [
+       {
+        "key": "oats",
+        "amount": 35
+       },
+       {
+        "key": "milk",
+        "amount": 255
+       },
+       {
+        "key": "banana",
+        "amount": 125
+       },
+       {
+        "key": "walnut",
+        "amount": 20
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       }
+      ],
+      "kcal": 573,
+      "p": 24.1,
+      "f": 24.7,
+      "c": 62.7
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L0",
+       "S1"
+      ],
+      "items": [
+       {
+        "key": "pumpkin",
+        "amount": 280
+       },
+       {
+        "key": "carrot",
+        "amount": 55
+       },
+       {
+        "key": "potato",
+        "amount": 90
+       },
+       {
+        "key": "scream",
+        "amount": 15
+       },
+       {
+        "key": "chicken",
+        "amount": 140
+       },
+       {
+        "key": "buck",
+        "amount": 70
+       },
+       {
+        "key": "yogurt",
+        "amount": 250
+       },
+       {
+        "key": "banana",
+        "amount": 140
+       },
+       {
+        "key": "oil",
+        "amount": 10
+       }
+      ],
+      "kcal": 919,
+      "p": 60.5,
+      "f": 22.4,
+      "c": 117.8
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D3"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 100
+       },
+       {
+        "key": "pumpkin",
+        "amount": 280
+       },
+       {
+        "key": "cucumber",
+        "amount": 170
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "rice",
+        "amount": 110
+       }
+      ],
+      "kcal": 714,
+      "p": 35.5,
+      "f": 17.8,
+      "c": 103.9
+     }
+    ],
+    "kcal": 2206,
+    "p": 120.1,
+    "f": 64.9,
+    "c": 284.3
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B1"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 55
+       },
+       {
+        "key": "zucchini",
+        "amount": 170
+       },
+       {
+        "key": "bread",
+        "amount": 55
+       },
+       {
+        "key": "cheese",
+        "amount": 10
+       },
+       {
+        "key": "walnut",
+        "amount": 20
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       }
+      ],
+      "kcal": 676,
+      "p": 29.6,
+      "f": 29.5,
+      "c": 70.8
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L1",
+       "S2"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 140
+       },
+       {
+        "key": "rice",
+        "amount": 120
+       },
+       {
+        "key": "zucchini",
+        "amount": 220
+       },
+       {
+        "key": "carrot",
+        "amount": 110
+       },
+       {
+        "key": "oil",
+        "amount": 13
+       },
+       {
+        "key": "cottage",
+        "amount": 130
+       },
+       {
+        "key": "berries",
+        "amount": 115
+       },
+       {
+        "key": "honey",
+        "amount": 10
+       }
+      ],
+      "kcal": 940,
+      "p": 57.6,
+      "f": 18.9,
+      "c": 135.1
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D4"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 140
+       },
+       {
+        "key": "potato",
+        "amount": 400
+       },
+       {
+        "key": "beet",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 14
+       }
+      ],
+      "kcal": 593,
+      "p": 32.6,
+      "f": 16.6,
+      "c": 78.4
+     }
+    ],
+    "kcal": 2209,
+    "p": 119.8,
+    "f": 65.0,
+    "c": 284.3
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B2"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 95
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 60
+       },
+       {
+        "key": "scream",
+        "amount": 15
+       },
+       {
+        "key": "berries",
+        "amount": 150
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 579,
+      "p": 35.7,
+      "f": 23.1,
+      "c": 54.8
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L2",
+       "S3"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 100
+       },
+       {
+        "key": "carrot",
+        "amount": 70
+       },
+       {
+        "key": "bulgur",
+        "amount": 110
+       },
+       {
+        "key": "broccoli",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "apple",
+        "amount": 250
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       }
+      ],
+      "kcal": 880,
+      "p": 54.4,
+      "f": 20.9,
+      "c": 116.1
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D5"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "cauli",
+        "amount": 200
+       },
+       {
+        "key": "cheese",
+        "amount": 10
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "rice",
+        "amount": 120
+       }
+      ],
+      "kcal": 749,
+      "p": 39.4,
+      "f": 20.0,
+      "c": 103.5
+     }
+    ],
+    "kcal": 2207,
+    "p": 129.6,
+    "f": 64.0,
+    "c": 274.4
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B3"
+      ],
+      "items": [
+       {
+        "key": "buck",
+        "amount": 110
+       },
+       {
+        "key": "milk",
+        "amount": 255
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       }
+      ],
+      "kcal": 785,
+      "p": 33.2,
+      "f": 23.2,
+      "c": 109.5
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L3",
+       "S4"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 130
+       },
+       {
+        "key": "pasta",
+        "amount": 75
+       },
+       {
+        "key": "potato",
+        "amount": 240
+       },
+       {
+        "key": "carrot",
+        "amount": 50
+       },
+       {
+        "key": "bread",
+        "amount": 25
+       },
+       {
+        "key": "pear",
+        "amount": 105
+       },
+       {
+        "key": "almond",
+        "amount": 30
+       },
+       {
+        "key": "oil",
+        "amount": 5
+       }
+      ],
+      "kcal": 945,
+      "p": 53.3,
+      "f": 26.5,
+      "c": 121.6
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D6"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 140
+       },
+       {
+        "key": "carrot",
+        "amount": 100
+       },
+       {
+        "key": "buck",
+        "amount": 80
+       },
+       {
+        "key": "oil",
+        "amount": 11
+       }
+      ],
+      "kcal": 485,
+      "p": 33.6,
+      "f": 15.0,
+      "c": 52.6
+     }
+    ],
+    "kcal": 2216,
+    "p": 120.1,
+    "f": 64.7,
+    "c": 283.7
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B4"
+      ],
+      "items": [
+       {
+        "key": "rice",
+        "amount": 75
+       },
+       {
+        "key": "milk",
+        "amount": 230
+       },
+       {
+        "key": "pumpkin",
+        "amount": 140
+       },
+       {
+        "key": "walnut",
+        "amount": 20
+       },
+       {
+        "key": "cottage",
+        "amount": 70
+       },
+       {
+        "key": "honey",
+        "amount": 15
+       },
+       {
+        "key": "banana",
+        "amount": 45
+       }
+      ],
+      "kcal": 686,
+      "p": 30.0,
+      "f": 17.8,
+      "c": 102.5
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L4",
+       "S5"
+      ],
+      "items": [
+       {
+        "key": "venison",
+        "amount": 180
+       },
+       {
+        "key": "potato",
+        "amount": 380
+       },
+       {
+        "key": "milk",
+        "amount": 65
+       },
+       {
+        "key": "beet",
+        "amount": 145
+       },
+       {
+        "key": "kefir",
+        "amount": 270
+       },
+       {
+        "key": "prunes",
+        "amount": 30
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 919,
+      "p": 55.6,
+      "f": 29.8,
+      "c": 105.8
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D0"
+      ],
+      "items": [
+       {
+        "key": "salmon",
+        "amount": 110
+       },
+       {
+        "key": "rice",
+        "amount": 75
+       },
+       {
+        "key": "broccoli",
+        "amount": 190
+       },
+       {
+        "key": "carrot",
+        "amount": 110
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 596,
+      "p": 34.3,
+      "f": 17.5,
+      "c": 76.6
+     }
+    ],
+    "kcal": 2201,
+    "p": 119.9,
+    "f": 65.1,
+    "c": 285.0
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B5"
+      ],
+      "items": [
+       {
+        "key": "bread",
+        "amount": 120
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       },
+       {
+        "key": "cucumber",
+        "amount": 80
+       },
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "banana",
+        "amount": 135
+       }
+      ],
+      "kcal": 670,
+      "p": 37.6,
+      "f": 17.2,
+      "c": 88.4
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L5",
+       "S6"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 140
+       },
+       {
+        "key": "buck",
+        "amount": 75
+       },
+       {
+        "key": "cauli",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "yogurt",
+        "amount": 205
+       },
+       {
+        "key": "oats",
+        "amount": 65
+       },
+       {
+        "key": "berries",
+        "amount": 150
+       }
+      ],
+      "kcal": 930,
+      "p": 53.8,
+      "f": 27.4,
+      "c": 114.0
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D1"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "rice",
+        "amount": 80
+       },
+       {
+        "key": "zucchini",
+        "amount": 380
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       }
+      ],
+      "kcal": 614,
+      "p": 31.2,
+      "f": 18.6,
+      "c": 81.0
+     }
+    ],
+    "kcal": 2215,
+    "p": 122.6,
+    "f": 63.2,
+    "c": 283.4
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B6"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 95
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 95
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       },
+       {
+        "key": "yogurt",
+        "amount": 90
+       }
+      ],
+      "kcal": 717,
+      "p": 41.9,
+      "f": 16.1,
+      "c": 98.3
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L6",
+       "S0"
+      ],
+      "items": [
+       {
+        "key": "lentil",
+        "amount": 25
+       },
+       {
+        "key": "carrot",
+        "amount": 85
+       },
+       {
+        "key": "potato",
+        "amount": 260
+       },
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "bread",
+        "amount": 95
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "kefir",
+        "amount": 180
+       },
+       {
+        "key": "crisp",
+        "amount": 40
+       }
+      ],
+      "kcal": 981,
+      "p": 53.8,
+      "f": 23.6,
+      "c": 134.6
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D2"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 45
+       },
+       {
+        "key": "spinach",
+        "amount": 100
+       },
+       {
+        "key": "bread",
+        "amount": 95
+       },
+       {
+        "key": "oil",
+        "amount": 9
+       }
+      ],
+      "kcal": 528,
+      "p": 26.3,
+      "f": 25.0,
+      "c": 47.6
+     }
+    ],
+    "kcal": 2226,
+    "p": 122.0,
+    "f": 64.7,
+    "c": 280.6
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B3"
+      ],
+      "items": [
+       {
+        "key": "buck",
+        "amount": 100
+       },
+       {
+        "key": "milk",
+        "amount": 260
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "walnut",
+        "amount": 20
+       },
+       {
+        "key": "banana",
+        "amount": 60
+       }
+      ],
+      "kcal": 703,
+      "p": 31.5,
+      "f": 25.8,
+      "c": 85.0
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L4",
+       "S5"
+      ],
+      "items": [
+       {
+        "key": "venison",
+        "amount": 180
+       },
+       {
+        "key": "potato",
+        "amount": 400
+       },
+       {
+        "key": "milk",
+        "amount": 85
+       },
+       {
+        "key": "beet",
+        "amount": 175
+       },
+       {
+        "key": "kefir",
+        "amount": 185
+       },
+       {
+        "key": "prunes",
+        "amount": 40
+       },
+       {
+        "key": "oil",
+        "amount": 8
+       }
+      ],
+      "kcal": 936,
+      "p": 54.7,
+      "f": 28.5,
+      "c": 115.0
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D1"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 110
+       },
+       {
+        "key": "rice",
+        "amount": 90
+       },
+       {
+        "key": "zucchini",
+        "amount": 290
+       },
+       {
+        "key": "oil",
+        "amount": 7
+       }
+      ],
+      "kcal": 566,
+      "p": 33.7,
+      "f": 10.6,
+      "c": 84.8
+     }
+    ],
+    "kcal": 2205,
+    "p": 120.0,
+    "f": 64.9,
+    "c": 284.8
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B4"
+      ],
+      "items": [
+       {
+        "key": "rice",
+        "amount": 120
+       },
+       {
+        "key": "milk",
+        "amount": 250
+       },
+       {
+        "key": "pumpkin",
+        "amount": 190
+       },
+       {
+        "key": "walnut",
+        "amount": 20
+       },
+       {
+        "key": "cottage",
+        "amount": 95
+       },
+       {
+        "key": "honey",
+        "amount": 15
+       },
+       {
+        "key": "banana",
+        "amount": 120
+       }
+      ],
+      "kcal": 958,
+      "p": 39.7,
+      "f": 19.1,
+      "c": 158.3
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L5",
+       "S6"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 145
+       },
+       {
+        "key": "buck",
+        "amount": 110
+       },
+       {
+        "key": "cauli",
+        "amount": 190
+       },
+       {
+        "key": "oil",
+        "amount": 13
+       },
+       {
+        "key": "yogurt",
+        "amount": 260
+       },
+       {
+        "key": "oats",
+        "amount": 25
+       },
+       {
+        "key": "berries",
+        "amount": 55
+       }
+      ],
+      "kcal": 887,
+      "p": 56.6,
+      "f": 25.0,
+      "c": 106.7
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D2"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 80
+       },
+       {
+        "key": "spinach",
+        "amount": 175
+       },
+       {
+        "key": "bread",
+        "amount": 25
+       },
+       {
+        "key": "oil",
+        "amount": 6
+       }
+      ],
+      "kcal": 362,
+      "p": 23.6,
+      "f": 21.0,
+      "c": 19.3
+     }
+    ],
+    "kcal": 2207,
+    "p": 119.8,
+    "f": 65.1,
+    "c": 284.4
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B5"
+      ],
+      "items": [
+       {
+        "key": "bread",
+        "amount": 65
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       },
+       {
+        "key": "cucumber",
+        "amount": 80
+       },
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       }
+      ],
+      "kcal": 648,
+      "p": 35.6,
+      "f": 25.0,
+      "c": 68.6
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L6",
+       "S0"
+      ],
+      "items": [
+       {
+        "key": "lentil",
+        "amount": 25
+       },
+       {
+        "key": "carrot",
+        "amount": 55
+       },
+       {
+        "key": "potato",
+        "amount": 240
+       },
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "bread",
+        "amount": 45
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "kefir",
+        "amount": 180
+       },
+       {
+        "key": "crisp",
+        "amount": 40
+       }
+      ],
+      "kcal": 833,
+      "p": 48.7,
+      "f": 22.2,
+      "c": 106.8
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D3"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 100
+       },
+       {
+        "key": "pumpkin",
+        "amount": 255
+       },
+       {
+        "key": "cucumber",
+        "amount": 100
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "rice",
+        "amount": 120
+       }
+      ],
+      "kcal": 733,
+      "p": 35.4,
+      "f": 17.8,
+      "c": 108.7
+     }
+    ],
+    "kcal": 2214,
+    "p": 119.7,
+    "f": 65.0,
+    "c": 284.1
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B6"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 95
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 90
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       },
+       {
+        "key": "yogurt",
+        "amount": 90
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 797,
+      "p": 43.7,
+      "f": 24.9,
+      "c": 97.0
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L0",
+       "S1"
+      ],
+      "items": [
+       {
+        "key": "pumpkin",
+        "amount": 150
+       },
+       {
+        "key": "carrot",
+        "amount": 90
+       },
+       {
+        "key": "potato",
+        "amount": 150
+       },
+       {
+        "key": "scream",
+        "amount": 10
+       },
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "buck",
+        "amount": 50
+       },
+       {
+        "key": "yogurt",
+        "amount": 140
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 14
+       }
+      ],
+      "kcal": 815,
+      "p": 44.1,
+      "f": 22.5,
+      "c": 107.9
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D4"
+      ],
+      "items": [
+       {
+        "key": "cod",
+        "amount": 140
+       },
+       {
+        "key": "potato",
+        "amount": 400
+       },
+       {
+        "key": "beet",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       }
+      ],
+      "kcal": 602,
+      "p": 32.6,
+      "f": 17.6,
+      "c": 78.4
+     }
+    ],
+    "kcal": 2215,
+    "p": 120.5,
+    "f": 65.0,
+    "c": 283.3
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B0"
+      ],
+      "items": [
+       {
+        "key": "oats",
+        "amount": 60
+       },
+       {
+        "key": "milk",
+        "amount": 250
+       },
+       {
+        "key": "banana",
+        "amount": 125
+       },
+       {
+        "key": "walnut",
+        "amount": 20
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       }
+      ],
+      "kcal": 659,
+      "p": 27.0,
+      "f": 26.1,
+      "c": 77.3
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L1",
+       "S2"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 140
+       },
+       {
+        "key": "rice",
+        "amount": 120
+       },
+       {
+        "key": "zucchini",
+        "amount": 170
+       },
+       {
+        "key": "carrot",
+        "amount": 70
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "cottage",
+        "amount": 110
+       },
+       {
+        "key": "berries",
+        "amount": 85
+       }
+      ],
+      "kcal": 865,
+      "p": 52.8,
+      "f": 20.2,
+      "c": 118.6
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D5"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "cauli",
+        "amount": 220
+       },
+       {
+        "key": "cheese",
+        "amount": 15
+       },
+       {
+        "key": "oil",
+        "amount": 13
+       },
+       {
+        "key": "rice",
+        "amount": 100
+       }
+      ],
+      "kcal": 682,
+      "p": 40.0,
+      "f": 18.8,
+      "c": 88.5
+     }
+    ],
+    "kcal": 2206,
+    "p": 119.8,
+    "f": 65.1,
+    "c": 284.5
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B1"
+      ],
+      "items": [
+       {
+        "key": "egg",
+        "amount": 2
+       },
+       {
+        "key": "milk",
+        "amount": 45
+       },
+       {
+        "key": "zucchini",
+        "amount": 190
+       },
+       {
+        "key": "bread",
+        "amount": 120
+       },
+       {
+        "key": "cheese",
+        "amount": 10
+       },
+       {
+        "key": "walnut",
+        "amount": 10
+       },
+       {
+        "key": "banana",
+        "amount": 150
+       }
+      ],
+      "kcal": 770,
+      "p": 33.3,
+      "f": 25.0,
+      "c": 99.4
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L2",
+       "S3"
+      ],
+      "items": [
+       {
+        "key": "turkey",
+        "amount": 100
+       },
+       {
+        "key": "carrot",
+        "amount": 95
+       },
+       {
+        "key": "bulgur",
+        "amount": 110
+       },
+       {
+        "key": "broccoli",
+        "amount": 150
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       },
+       {
+        "key": "apple",
+        "amount": 250
+       },
+       {
+        "key": "cottage",
+        "amount": 60
+       }
+      ],
+      "kcal": 889,
+      "p": 54.8,
+      "f": 20.9,
+      "c": 117.8
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D6"
+      ],
+      "items": [
+       {
+        "key": "pollock",
+        "amount": 140
+       },
+       {
+        "key": "carrot",
+        "amount": 190
+       },
+       {
+        "key": "buck",
+        "amount": 85
+       },
+       {
+        "key": "oil",
+        "amount": 15
+       }
+      ],
+      "kcal": 568,
+      "p": 35.4,
+      "f": 19.2,
+      "c": 61.6
+     }
+    ],
+    "kcal": 2226,
+    "p": 123.5,
+    "f": 65.1,
+    "c": 278.9
+   },
+   {
+    "meals": [
+     {
+      "meal": "Завтрак",
+      "dishes": [
+       "B2"
+      ],
+      "items": [
+       {
+        "key": "cottage",
+        "amount": 100
+       },
+       {
+        "key": "egg",
+        "amount": 1
+       },
+       {
+        "key": "oats",
+        "amount": 30
+       },
+       {
+        "key": "scream",
+        "amount": 30
+       },
+       {
+        "key": "berries",
+        "amount": 85
+       },
+       {
+        "key": "walnut",
+        "amount": 15
+       }
+      ],
+      "kcal": 466,
+      "p": 32.8,
+      "f": 22.6,
+      "c": 31.7
+     },
+     {
+      "meal": "Обед",
+      "dishes": [
+       "L3",
+       "S4"
+      ],
+      "items": [
+       {
+        "key": "chicken",
+        "amount": 100
+       },
+       {
+        "key": "pasta",
+        "amount": 80
+       },
+       {
+        "key": "potato",
+        "amount": 210
+       },
+       {
+        "key": "carrot",
+        "amount": 60
+       },
+       {
+        "key": "bread",
+        "amount": 30
+       },
+       {
+        "key": "pear",
+        "amount": 240
+       },
+       {
+        "key": "almond",
+        "amount": 30
+       },
+       {
+        "key": "oil",
+        "amount": 6
+       }
+      ],
+      "kcal": 994,
+      "p": 47.3,
+      "f": 27.4,
+      "c": 136.9
+     },
+     {
+      "meal": "Ужин",
+      "dishes": [
+       "D0"
+      ],
+      "items": [
+       {
+        "key": "salmon",
+        "amount": 110
+       },
+       {
+        "key": "rice",
+        "amount": 120
+       },
+       {
+        "key": "broccoli",
+        "amount": 280
+       },
+       {
+        "key": "carrot",
+        "amount": 95
+       },
+       {
+        "key": "oil",
+        "amount": 6
+       }
+      ],
+      "kcal": 749,
+      "p": 39.7,
+      "f": 15.2,
+      "c": 115.8
+     }
+    ],
+    "kcal": 2209,
+    "p": 119.7,
+    "f": 65.2,
+    "c": 284.4
+   }
+  ],
+  "workouts": [
+   {
+    "key": "A",
+    "title": "А — ноги и мышцы кора",
+    "exercises": [
+     {
+      "name": "Приседания с гантелью у груди",
+      "reps": "12–15"
+     },
+     {
+      "name": "Болгарские выпады",
+      "reps": "10 на ногу"
+     },
+     {
+      "name": "Румынская тяга с гантелями",
+      "reps": "12"
+     },
+     {
+      "name": "Ягодичный мост на одной ноге",
+      "reps": "12 на ногу"
+     },
+     {
+      "name": "«Мёртвый жук»",
+      "reps": "10 на сторону"
+     },
+     {
+      "name": "Планка на предплечьях",
+      "reps": "40–60 секунд"
+     }
+    ]
+   },
+   {
+    "key": "B",
+    "title": "Б — грудь, плечи, трицепс",
+    "exercises": [
+     {
+      "name": "Отжимания классические",
+      "reps": "максимум минус 2 повтора"
+     },
+     {
+      "name": "Жим гантелей лёжа на полу",
+      "reps": "12"
+     },
+     {
+      "name": "Жим гантелей стоя вверх",
+      "reps": "10–12"
+     },
+     {
+      "name": "Обратные отжимания от стула",
+      "reps": "10–12"
+     },
+     {
+      "name": "Французский жим гантели сидя",
+      "reps": "12"
+     },
+     {
+      "name": "Боковая планка на предплечье",
+      "reps": "30–45 секунд на сторону"
+     }
+    ]
+   },
+   {
+    "key": "C",
+    "title": "В — спина, бицепс, всё тело",
+    "exercises": [
+     {
+      "name": "Тяга гантели в наклоне одной рукой",
+      "reps": "12 на руку"
+     },
+     {
+      "name": "Тяга двух гантелей в наклоне",
+      "reps": "12"
+     },
+     {
+      "name": "Разведение гантелей в наклоне",
+      "reps": "15"
+     },
+     {
+      "name": "Подъём гантелей на бицепс",
+      "reps": "12"
+     },
+     {
+      "name": "Выпады вперёд с гантелями",
+      "reps": "10 на ногу"
+     },
+     {
+      "name": "«Супермен»",
+      "reps": "15"
+     }
+    ]
+   }
+  ],
+  "progression": [
+   {
+    "weeks": "1–2",
+    "sets": "2–3",
+    "rest": "90 с",
+    "note": "Возвращение после перерыва: работаем с запасом 3 повтора, без отказа. Цель — вспомнить технику и не получить крепатуру на неделю."
+   },
+   {
+    "weeks": "3–4",
+    "sets": "3",
+    "rest": "75 с",
+    "note": "Полные 3 подхода. Когда верхняя граница повторов даётся легко — берём гантели тяжелее."
+   },
+   {
+    "weeks": "5–6",
+    "sets": "3–4",
+    "rest": "60–75 с",
+    "note": "Медленное опускание (3 секунды), паузы в нижней точке. Если гантели стали лёгкими — переходим на одноногие и одноручные варианты."
+   },
+   {
+    "weeks": "7–8",
+    "sets": "4",
+    "rest": "60 с",
+    "note": "Пары упражнений без отдыха (1+2, 3+4). Последний подход — до технического отказа. Можно возвращаться в зал по этой же схеме, но с бо́льшими весами."
+   }
+  ],
+  "week": [
+   {
+    "day": "Понедельник",
+    "what": "Тренировка А, 45–50 минут"
+   },
+   {
+    "day": "Вторник",
+    "what": "Быстрая ходьба 30 минут"
+   },
+   {
+    "day": "Среда",
+    "what": "Тренировка Б, 45–50 минут"
+   },
+   {
+    "day": "Четверг",
+    "what": "Быстрая ходьба 30 минут"
+   },
+   {
+    "day": "Пятница",
+    "what": "Тренировка В, 45–50 минут"
+   },
+   {
+    "day": "Суббота",
+    "what": "Активный отдых: прогулка, бассейн, лыжи — 45–60 минут"
+   },
+   {
+    "day": "Воскресенье",
+    "what": "Отдых"
+   }
+  ],
+  "water": [
+   {
+    "time": "07:30",
+    "what": "Стакан воды после пробуждения",
+    "ml": 300
+   },
+   {
+    "time": "08:00",
+    "what": "Завтрак",
+    "ml": 0
+   },
+   {
+    "time": "09:30",
+    "what": "Вода на работе (бутылка 0,5 л на столе)",
+    "ml": 250
+   },
+   {
+    "time": "11:00",
+    "what": "Вода",
+    "ml": 250
+   },
+   {
+    "time": "13:00",
+    "what": "Обед",
+    "ml": 0
+   },
+   {
+    "time": "14:30",
+    "what": "Вода",
+    "ml": 250
+   },
+   {
+    "time": "16:00",
+    "what": "Вода",
+    "ml": 250
+   },
+   {
+    "time": "17:30",
+    "what": "Вода (за 30 минут до тренировки или прогулки)",
+    "ml": 250
+   },
+   {
+    "time": "18:00–18:50",
+    "what": "Тренировка: по несколько глотков каждые 10–15 минут",
+    "ml": 500
+   },
+   {
+    "time": "19:30",
+    "what": "Ужин",
+    "ml": 0
+   },
+   {
+    "time": "21:00",
+    "what": "Вода или травяной чай",
+    "ml": 200
+   }
+  ],
+  "rules": [
+   "Есть 3 раза в день без больших перерывов (больше 5–6 часов). Если день получился из 2 приёмов — переносите перекус из обеда в ужин, но общий объём сохраняйте.",
+   "Обед удобно брать с собой на работу в контейнере: в меню он рассчитан на один приём.",
+   "Меньше насыщенных жиров: без жирного мяса, колбас, сосисок, сала, майонеза, выпечки. Жиры — из растительного масла, орехов и рыбы.",
+   "Рыба — не реже 2 раз в неделю, лучше жирная северная (горбуша, сиг, муксун).",
+   "Соль — до 5 г в день: не досаливать, меньше полуфабрикатов, колбас и соусов.",
+   "Клетчатка: крупы, овощи, фрукты, хлеб из цельного зерна — каждый день.",
+   "Сладкое и газировку — по минимуму, сладкое лучше после основной еды.",
+   "Крупы и макароны в меню указаны в сухом виде, мясо и рыба — в сыром.",
+   "Раз в неделю измерять давление дома (утром, сидя, после 5 минут отдыха) и записывать в таблицу. Норма — ниже 140/90; цель для здорового человека — около 120/80.",
+   "Раз в год сдавать липидограмму (холестерин и его фракции) и глюкозу.",
+   "Каждый час в офисе вставать на 3–5 минут: лестница, вода, разминка."
+  ],
+  "doctor": [
+   "Боль или давление в груди, одышка при небольшой нагрузке, перебои в работе сердца — прекратить тренировку и к врачу.",
+   "Давление выше 140/90 при повторных измерениях.",
+   "Резкая боль в суставе или спине во время упражнения.",
+   "Вес меняется больше чем на 2 кг за месяц без причины."
+  ],
+  "tests": [
+   "Общий анализ крови",
+   "Витамин D — 25(OH)D",
+   "Липидограмма (холестерин и его фракции)",
+   "Глюкоза крови",
+   "Измерение давления дома, при отклонениях — терапевт"
+  ],
+  "steps": [
+   8000,
+   8000,
+   8000,
+   8000,
+   10000,
+   10000,
+   10000,
+   10000
+  ],
+  "gastritis": false
+ }
+}

@@ -1,0 +1,3 @@
+# Функция уведомлений защищена своим секретом (x-cron-secret), JWT не нужен
+[functions.send-reminders]
+verify_jwt = false
