@@ -6,9 +6,11 @@ import { compressImage } from "../lib/actions";
 import { insert, remove, useTable } from "../lib/db";
 import { iso, num, ru } from "../lib/dates";
 import { useSession } from "../lib/session";
+import { useTheme } from "../lib/theme";
 
 export default function Body() {
   const { profile, weight, plan } = useSession();
+  const { c } = useTheme();
   const body = useTable("body", {}, { order: "date" });
   const photos = useTable("photos", {}, { order: "date" });
   const [open, setOpen] = useState(false);
@@ -46,10 +48,10 @@ export default function Body() {
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="d" tickLine={false} axisLine={false} />
                 <YAxis domain={["dataMin - 1", "dataMax + 1"]} tickLine={false} axisLine={false} />
-                <Tooltip contentStyle={{ background: "#1c1c22", border: "1px solid rgba(226,192,128,.3)", borderRadius: 12 }} />
-                <ReferenceLine y={profile.goal_weight} stroke="rgba(143,209,158,.5)" strokeDasharray="4 4" />
-                <Line dataKey="w" stroke="rgba(255,255,255,.35)" dot={{ r: 2 }} strokeWidth={1} name="Вес" />
-                <Line dataKey="avg" stroke="#e2c080" dot={false} strokeWidth={2.5} name="Среднее" />
+                <Tooltip contentStyle={{ background: c.card2, border: `1px solid ${c.line2}`, borderRadius: 12, color: c.text }} />
+                <ReferenceLine y={profile.goal_weight} stroke={c.ok} strokeDasharray="4 4" />
+                <Line dataKey="w" stroke={c.faint} dot={{ r: 2 }} strokeWidth={1} name="Вес" />
+                <Line dataKey="avg" stroke={c.gold} dot={false} strokeWidth={2.5} name="Среднее" />
               </LineChart>
             </ResponsiveContainer>
           </div>

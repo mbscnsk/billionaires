@@ -6,6 +6,7 @@ import { iso, num, WEEKDAYS_SHORT } from "../lib/dates";
 import { Settings } from "../lib/nutrition";
 import { enablePush, isIOS, isStandalone, pushState, PushState, testNotification } from "../lib/push";
 import { useSession } from "../lib/session";
+import { ThemeMode, useTheme } from "../lib/theme";
 
 export default function Profile() {
   const { profile, t, plan, saveProfile, signOut, email, weight } = useSession();
@@ -89,11 +90,33 @@ export default function Profile() {
       <div className="sectionTitle"><h2>Когда к врачу</h2></div>
       <div className="card"><ul style={{ margin: 0, paddingLeft: 18 }}>{plan.doctor.map((r) => <li key={r} className="small" style={{ marginBottom: 6 }}>{r}</li>)}</ul></div>
 
+      <div className="sectionTitle"><h2>Оформление</h2></div>
+      <ThemePicker />
+
       <div className="sectionTitle"><h2>Аккаунт</h2></div>
       <div className="card stack">
         <div className="small muted">{MODE === "cloud" ? `Вход: ${email}. Данные хранятся в облаке и видны только вам.` : "Демо-режим: данные хранятся только в этом браузере. После подключения облака они будут синхронизироваться между телефоном и ноутбуком."}</div>
         <div className="row wrap"><button className="btn sm" onClick={download}>Скачать резервную копию</button><button className="btn sm danger" onClick={signOut}>Выйти</button></div>
       </div>
+    </div>
+  );
+}
+
+function ThemePicker() {
+  const { mode, set } = useTheme();
+  const opts: { key: ThemeMode; label: string }[] = [
+    { key: "auto", label: "Авто" }, { key: "light", label: "Дневной" }, { key: "dark", label: "Ночной" },
+  ];
+  return (
+    <div className="card">
+      <div className="themeSeg" role="radiogroup" aria-label="Оформление">
+        {opts.map((o) => (
+          <button key={o.key} role="radio" aria-checked={mode === o.key} className={mode === o.key ? "on" : ""} onClick={() => set(o.key)}>
+            <span className={"sw " + o.key} />{o.label}
+          </button>
+        ))}
+      </div>
+      <div className="small muted" style={{ marginTop: 10 }}>«Авто» — как в настройках телефона или ноутбука: днём светлый, вечером тёмный. Быстро переключить можно кнопкой ☀︎ / ☾ на главной.</div>
     </div>
   );
 }

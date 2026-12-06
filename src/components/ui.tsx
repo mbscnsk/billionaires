@@ -1,6 +1,7 @@
 // Общие элементы интерфейса: иконки, кольцо, полоски КБЖУ, нижний лист, уведомление
 import { ReactNode, useEffect, useState } from "react";
 import { num } from "../lib/dates";
+import { useTheme } from "../lib/theme";
 
 const P = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 export const Icon = {
@@ -26,11 +27,13 @@ export const Icon = {
   camera: () => <svg viewBox="0 0 24 24" {...P}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>,
   bell: () => <svg viewBox="0 0 24 24" {...P}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>,
   trash: () => <svg viewBox="0 0 24 24" {...P}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>,
+  sun: () => <svg viewBox="0 0 24 24" {...P}><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" /></svg>,
+  moon: () => <svg viewBox="0 0 24 24" {...P}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>,
   star: () => <svg viewBox="0 0 24 24" {...P}><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z" /></svg>,
 };
 
 /** Кольцо прогресса */
-export function Ring({ value, max, size = 180, stroke = 12, color = "url(#goldRing)", track = "rgba(255,255,255,0.06)", children }: { value: number; max: number; size?: number; stroke?: number; color?: string; track?: string; children?: ReactNode }) {
+export function Ring({ value, max, size = 180, stroke = 12, color = "url(#goldRing)", track = "var(--track)", children }: { value: number; max: number; size?: number; stroke?: number; color?: string; track?: string; children?: ReactNode }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const k = Math.max(0, Math.min(1, max ? value / max : 0));
@@ -43,7 +46,7 @@ export function Ring({ value, max, size = 180, stroke = 12, color = "url(#goldRi
             <stop offset="0%" stopColor="#f3dcaa" /><stop offset="55%" stopColor="#d8b26e" /><stop offset="100%" stopColor="#a9823f" />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} style={{ stroke: track }} strokeWidth={stroke} fill="none" />
         <circle cx={size / 2} cy={size / 2} r={r} stroke={over ? "#e8877a" : color} strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - k)} style={{ transition: "stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)" }} />
       </svg>
@@ -103,4 +106,14 @@ export function Empty({ children }: { children: ReactNode }) {
 /** Текст с **жирными** фрагментами */
 export function Rich({ text }: { text: string }) {
   return <>{text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : <span key={i}>{part}</span>))}</>;
+}
+
+/** Кнопка «день / ночь»: переключает оформление одним нажатием */
+export function ThemeButton({ className = "" }: { className?: string }) {
+  const { resolved, toggle } = useTheme();
+  return (
+    <button className={"iconBtn themeBtn " + className} onClick={toggle} aria-label={resolved === "dark" ? "Включить дневной режим" : "Включить ночной режим"} title={resolved === "dark" ? "Дневной режим" : "Ночной режим"}>
+      {resolved === "dark" ? <Icon.sun /> : <Icon.moon />}
+    </button>
+  );
 }

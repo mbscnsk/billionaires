@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AddFood, mealByTime } from "../components/AddFood";
-import { Icon, MacroBar, Ring, toast } from "../components/ui";
+import { Icon, MacroBar, Ring, ThemeButton, toast } from "../components/ui";
 import { dishTitle, logPlanMeal, planMeals, totals } from "../lib/actions";
 import { PLANS } from "../lib/data";
 import { insert, remove, update, useTable } from "../lib/db";
@@ -79,8 +79,13 @@ export default function Today() {
 
   return (
     <div className="fadeIn">
-      <div className="eyebrow">{human(date)}</div>
-      <h1 style={{ margin: "6px 0 18px" }}>{greeting()}, <span className="goldText">{profile.name}</span></h1>
+      <div className="row between" style={{ alignItems: "flex-start" }}>
+        <div>
+          <div className="eyebrow">{human(date)}</div>
+          <h1 style={{ margin: "6px 0 18px" }}>{greeting()}, <span className="goldText">{profile.name}</span></h1>
+        </div>
+        <ThemeButton className="mobileOnly" />
+      </div>
       <DayModeSwitch date={date} />
 
       <div className="grid gHero">

@@ -6,12 +6,21 @@
     <meta name="theme-color" content="#0b0b0d" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Billionaires" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>Billionaires</title>
+    <script>
+      // Тема до загрузки сайта: сохранённая или как в системе
+      (function () {
+        var m = localStorage.getItem("bl:theme") || "auto";
+        var r = m === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : m;
+        document.documentElement.dataset.theme = r;
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", r === "light" ? "#f6f1e8" : "#0a0a0c");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

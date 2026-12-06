@@ -4,10 +4,12 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, Responsiv
 import { useTable } from "../lib/db";
 import { addDays, iso, num, ru } from "../lib/dates";
 import { useSession } from "../lib/session";
+import { useTheme } from "../lib/theme";
 
-const tip = { contentStyle: { background: "#1c1c22", border: "1px solid rgba(226,192,128,.3)", borderRadius: 12 }, cursor: { fill: "rgba(255,255,255,.04)" } };
 
 export default function Stats() {
+  const { c } = useTheme();
+  const tip = { contentStyle: { background: c.card2, border: `1px solid ${c.line2}`, borderRadius: 12, color: c.text }, cursor: { fill: c.cursor } };
   const { t, profile } = useSession();
   const [days, setDays] = useState(7);
   const from = addDays(iso(), -(days - 1));
@@ -53,20 +55,20 @@ export default function Stats() {
 
       <Chart title="Калории по дням" note={`золотая линия — норма ${num(t.kcal)} ккал`}>
         <BarChart data={data} margin={{ left: -14, right: 6, top: 8 }}><CartesianGrid vertical={false} /><XAxis dataKey="d" tickLine={false} axisLine={false} interval="preserveStartEnd" /><YAxis tickLine={false} axisLine={false} />
-          <Tooltip {...tip} /><ReferenceLine y={t.kcal} stroke="#e2c080" strokeDasharray="4 4" /><Bar dataKey="kcal" name="Ккал" fill="#b8924f" radius={[6, 6, 0, 0]} /></BarChart>
+          <Tooltip {...tip} /><ReferenceLine y={t.kcal} stroke={c.gold} strokeDasharray="4 4" /><Bar dataKey="kcal" name="Ккал" fill={c.gold2} radius={[6, 6, 0, 0]} /></BarChart>
       </Chart>
       <Chart title="Белки, жиры, углеводы" note={`норма: Б ${t.p} · Ж ${t.f} · У ${t.c} г`}>
         <BarChart data={data} margin={{ left: -14, right: 6, top: 8 }}><CartesianGrid vertical={false} /><XAxis dataKey="d" tickLine={false} axisLine={false} interval="preserveStartEnd" /><YAxis tickLine={false} axisLine={false} />
-          <Tooltip {...tip} /><Bar dataKey="p" stackId="m" name="Белки" fill="#9fc3e6" /><Bar dataKey="f" stackId="m" name="Жиры" fill="#e9b97a" /><Bar dataKey="c" stackId="m" name="Углеводы" fill="#a7d3a0" radius={[6, 6, 0, 0]} /></BarChart>
+          <Tooltip {...tip} /><Bar dataKey="p" stackId="m" name="Белки" fill={c.p} /><Bar dataKey="f" stackId="m" name="Жиры" fill={c.f} /><Bar dataKey="c" stackId="m" name="Углеводы" fill={c.c} radius={[6, 6, 0, 0]} /></BarChart>
       </Chart>
       <div className="grid g2">
         <Chart title="Вода, мл" note={`в среднем ${num(avg("water", data))} мл`} h={180}>
           <BarChart data={data} margin={{ left: -14, right: 6, top: 8 }}><CartesianGrid vertical={false} /><XAxis dataKey="d" tickLine={false} axisLine={false} interval="preserveStartEnd" /><YAxis tickLine={false} axisLine={false} />
-            <Tooltip {...tip} /><ReferenceLine y={t.water} stroke="#7fc4e8" strokeDasharray="4 4" /><Bar dataKey="water" name="Вода" fill="#4fa3cf" radius={[6, 6, 0, 0]} /></BarChart>
+            <Tooltip {...tip} /><ReferenceLine y={t.water} stroke={c.water} strokeDasharray="4 4" /><Bar dataKey="water" name="Вода" fill={c.water2} radius={[6, 6, 0, 0]} /></BarChart>
         </Chart>
         <Chart title="Вес" note={weights.length < 2 ? "нужно 2 записи за период" : ""} h={180}>
           <LineChart data={weights} margin={{ left: -14, right: 6, top: 8 }}><CartesianGrid vertical={false} /><XAxis dataKey="d" tickLine={false} axisLine={false} /><YAxis domain={["dataMin - 1", "dataMax + 1"]} tickLine={false} axisLine={false} />
-            <Tooltip {...tip} /><Line dataKey="w" stroke="#e2c080" strokeWidth={2.5} dot={{ r: 3 }} name="Вес" /></LineChart>
+            <Tooltip {...tip} /><Line dataKey="w" stroke={c.gold} strokeWidth={2.5} dot={{ r: 3 }} name="Вес" /></LineChart>
         </Chart>
       </div>
       <div className="grid g2 section">

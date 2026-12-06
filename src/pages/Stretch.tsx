@@ -6,9 +6,11 @@ import { insert, remove, useTable } from "../lib/db";
 import { iso, nowHM, ru } from "../lib/dates";
 import { stretchPhase, weekFromStart } from "../lib/nutrition";
 import { useSession } from "../lib/session";
+import { useTheme } from "../lib/theme";
 
 export default function Stretch() {
   const { profile, plan, isTraining } = useSession();
+  const { c } = useTheme();
   const date = iso();
   const log = useTable("stretch_log", {}, { order: "date" });
   const [tech, setTech] = useState<string | null>(null);
@@ -92,14 +94,14 @@ export default function Stretch() {
           <div style={{ height: 220, marginTop: 14 }}>
             <ResponsiveContainer>
               <LineChart data={measures} margin={{ left: -18, right: 8, top: 8 }}>
-                <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
-                <XAxis dataKey="date" tick={{ fill: "#9b968b", fontSize: 11 }} />
-                <YAxis tick={{ fill: "#9b968b", fontSize: 11 }} domain={[0, "auto"]} />
-                <Tooltip contentStyle={{ background: "#16161b", border: "1px solid rgba(226,192,128,.3)", borderRadius: 12 }} />
+                <CartesianGrid stroke={c.grid} vertical={false} />
+                <XAxis dataKey="date" tick={{ fill: c.muted, fontSize: 11 }} />
+                <YAxis tick={{ fill: c.muted, fontSize: 11 }} domain={[0, "auto"]} />
+                <Tooltip contentStyle={{ background: c.card2, border: `1px solid ${c.line2}`, borderRadius: 12, color: c.text }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line dataKey="Левая впереди" stroke="#e2c080" strokeWidth={2} dot connectNulls />
-                <Line dataKey="Правая впереди" stroke="#b8924f" strokeWidth={2} dot connectNulls />
-                <Line dataKey="Поперечный" stroke="#8a8a96" strokeWidth={2} dot connectNulls />
+                <Line dataKey="Левая впереди" stroke={c.gold} strokeWidth={2} dot connectNulls />
+                <Line dataKey="Правая впереди" stroke={c.gold2} strokeWidth={2} dot connectNulls />
+                <Line dataKey="Поперечный" stroke={c.grey} strokeWidth={2} dot connectNulls />
               </LineChart>
             </ResponsiveContainer>
           </div>

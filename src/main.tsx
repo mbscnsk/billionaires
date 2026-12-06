@@ -3,7 +3,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import "./styles.css";
-import { Icon, ToastHost } from "./components/ui";
+import { Icon, ThemeButton, ToastHost } from "./components/ui";
+import { initTheme } from "./lib/theme";
 import { registerSW } from "./lib/push";
 import { SessionProvider, useSession } from "./lib/session";
 import Today from "./pages/Today";
@@ -51,7 +52,10 @@ function Shell() {
         <div className="brand goldText">Billionaires</div>
         {SIDE.map((t) => <NavLink key={t.to} to={t.to} end={t.to === "/"}><t.icon />{t.label}</NavLink>)}
         <div style={{ flex: 1 }} />
-        <div className="row" style={{ padding: "0 8px" }}><div className="avatar">{profile.name[0]}</div><div className="small">{profile.name}</div></div>
+        <div className="row between" style={{ padding: "0 8px" }}>
+          <div className="row"><div className="avatar">{profile.name[0]}</div><div className="small">{profile.name}</div></div>
+          <ThemeButton />
+        </div>
       </nav>
       <main className="main">
         <Routes>
@@ -84,6 +88,7 @@ function Shell() {
 
 registerSW();
 
+initTheme();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
