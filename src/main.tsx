@@ -11,6 +11,7 @@ import Diary from "./pages/Diary";
 import Menu from "./pages/Menu";
 import Shopping from "./pages/Shopping";
 import Workout from "./pages/Workout";
+import Stretch from "./pages/Stretch";
 import Body from "./pages/Body";
 import Supplements from "./pages/Supplements";
 import Stats from "./pages/Stats";
@@ -59,6 +60,7 @@ function Shell() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/shopping" element={<Shopping />} />
           <Route path="/workout" element={<Workout />} />
+          <Route path="/stretch" element={<Stretch />} />
           <Route path="/body" element={<Body />} />
           <Route path="/supplements" element={<Supplements />} />
           <Route path="/water" element={<Water />} />

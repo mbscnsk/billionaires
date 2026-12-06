@@ -179,3 +179,14 @@ table.tbl td.r, table.tbl th.r { text-align: right; }
 .recharts-text { fill: var(--muted); font-size: 11px; }
 .recharts-cartesian-grid line { stroke: rgba(255,255,255,0.05); }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + var(--safe-b)); z-index: 60; background: var(--card2); border: 1px solid var(--line2); padding: 10px 16px; border-radius: 999px; font-size: 14px; animation: up .25s; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+
+/* Тип дня и КБЖУ продуктов в меню */
+.dayMode { margin-bottom: 14px; }
+.dayMode.card { border-color: var(--line2); }
+.ingRow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.ingRow:last-child { border-bottom: none; }
+.ingRow .macros { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ingRow .macros b { color: var(--text); font-weight: 500; }
+.stretchItem { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.stretchItem:last-child { border-bottom: none; }
+.stretchItem .grow { flex: 1; min-width: 0; }

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Icon } from "../components/ui";
 import { insert, remove, useTable } from "../lib/db";
 import { iso, num, nowHM } from "../lib/dates";
-import { workoutFor } from "../lib/nutrition";
 import { useSession } from "../lib/session";
 
 const LINKS = [
@@ -34,12 +33,12 @@ export default function More() {
 }
 
 export function Water() {
-  const { plan, t, profile } = useSession();
+  const { plan, t, profile, isTraining } = useSession();
   const date = iso();
   const water = useTable("water", { date }, { order: "created_at" });
   if (!plan || !t || !profile) return null;
   const total = water.rows.reduce((a, r) => a + r.ml, 0);
-  const goal = t.water + (workoutFor(profile, date) ? plan.waterTrainingMl : 0);
+  const goal = t.water + (isTraining(date) ? plan.waterTrainingMl : 0);
   return (
     <div className="fadeIn">
       <div className="eyebrow">Вода</div>

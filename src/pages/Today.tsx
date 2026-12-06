@@ -7,7 +7,8 @@ import { dishTitle, logPlanMeal, planMeals, totals } from "../lib/actions";
 import { PLANS } from "../lib/data";
 import { insert, remove, update, useTable } from "../lib/db";
 import { human, iso, num, nowHM } from "../lib/dates";
-import { programWeek, stepsGoal, workoutFor } from "../lib/nutrition";
+import { programWeek, stepsGoal, stretchPhase, weekFromStart, workoutKeyFor } from "../lib/nutrition";
+import { DayModeSwitch } from "../components/DayMode";
 import { useSession } from "../lib/session";
 import { slotLabel, SLOTS } from "../lib/supplements";
 import { ate } from "./Diary";
@@ -21,7 +22,7 @@ export function greeting() {
 }
 
 export default function Today() {
-  const { profile, t, plan, weight } = useSession();
+  const { profile, t, plan, weight, isTraining } = useSession();
   const date = iso();
   const diary = useTable("diary", { date });
   const water = useTable("water", { date });
@@ -34,14 +35,17 @@ export default function Today() {
 
   const eaten = totals(diary.rows);
   const left = Math.round(t.kcal - eaten.kcal);
-  const wk = workoutFor(profile, date);
+  const training = isTraining(date);
+  const wk = workoutKeyFor(profile, date, training);
   const week = programWeek(profile, date);
   const waterGoal = t.water + (wk ? plan.waterTrainingMl : 0);
   const waterNow = water.rows.reduce((a, r) => a + (r.ml || 0), 0);
-  const meals = planMeals(profile, date);
+  const meals = planMeals(profile, date, training);
   const loggedMeals = new Set(diary.rows.map((r) => r.meal));
   // Следующий приём — текущий по времени или позже; пропущенные раньше — отдельно
-  const curIdx = Math.max(0, meals.findIndex((m) => m.meal === mealByTime()));
+  const ORDER = ["Завтрак", "Обед", "Перекус", "Ужин"];
+  const ci = meals.findIndex((m) => ORDER.indexOf(m.meal) >= ORDER.indexOf(mealByTime()));
+  const curIdx = ci < 0 ? meals.length : ci; // у Вити в день без тренировки перекуса нет
   const nextMeal = meals.find((m, i) => i >= curIdx && !loggedMeals.has(m.meal));
   const missed = meals.filter((m, i) => i < curIdx && !loggedMeals.has(m.meal));
   const stepsNow = steps.rows[0]?.steps ?? 0;
@@ -77,6 +81,7 @@ export default function Today() {
     <div className="fadeIn">
       <div className="eyebrow">{human(date)}</div>
       <h1 style={{ margin: "6px 0 18px" }}>{greeting()}, <span className="goldText">{profile.name}</span></h1>
+      <DayModeSwitch date={date} />
 
       <div className="grid gHero">
         <div className="card lux">
@@ -100,7 +105,7 @@ export default function Today() {
               <div className="cardHead"><span className="eyebrow">Следующий приём · {nextMeal.meal}</span><span className="small muted num">{num(nextMeal.kcal)} ккал</span></div>
               <h3 style={{ marginBottom: 10 }}>{dishTitle(nextMeal.dishes)}</h3>
               <div className="row wrap">
-                <button className="btn primary sm" onClick={async () => { await logPlanMeal(profile, date, nextMeal.meal); toast("Записано по плану"); }}><Icon.check /> {ate(profile.sex)} по плану</button>
+                <button className="btn primary sm" onClick={async () => { await logPlanMeal(profile, date, nextMeal.meal, training); toast("Записано по плану"); }}><Icon.check /> {ate(profile.sex)} по плану</button>
                 <button className="btn sm" onClick={() => setAdd(nextMeal.meal)}><Icon.plus /> Другое</button>
                 <Link className="btn ghost sm" to="/menu">Рецепт</Link>
               </div>
@@ -112,7 +117,7 @@ export default function Today() {
             <div className="card">
               <span className="eyebrow">Не записано</span>
               <div className="row wrap" style={{ marginTop: 10 }}>
-                {missed.map((m) => <button key={m.meal} className="btn sm ghost" onClick={async () => { await logPlanMeal(profile, date, m.meal); toast(`${m.meal} записан по плану`); }}>{m.meal} по плану</button>)}
+                {missed.map((m) => <button key={m.meal} className="btn sm ghost" onClick={async () => { await logPlanMeal(profile, date, m.meal, training); toast(`${m.meal} записан по плану`); }}>{m.meal} по плану</button>)}
                 <Link className="btn sm ghost" to="/diary">Дневник</Link>
               </div>
             </div>
@@ -135,7 +140,7 @@ export default function Today() {
         </div>
       </div>
 
-      <div className="grid g3 section">
+      <div className={"grid section " + (plan.stretch ? "g2" : "g3")}>
         <Link to="/workout" className="card" style={{ color: "inherit" }}>
           <div className="eyebrow">Тренировка · неделя {week}</div>
           {workout ? (
@@ -145,11 +150,21 @@ export default function Today() {
             </>
           ) : (
             <>
-              <h3 style={{ marginTop: 8 }}>День без силовой</h3>
+              <h3 style={{ marginTop: 8 }}>День восстановления</h3>
               <div className="small muted" style={{ marginTop: 6 }}>{plan.week[(new Date().getDay() + 6) % 7]?.what}</div>
             </>
           )}
         </Link>
+        {plan.stretch && (() => {
+          const ph = stretchPhase(plan, weekFromStart(profile, date));
+          return (
+            <Link to="/stretch" className="card" style={{ color: "inherit" }}>
+              <div className="eyebrow">Шпагат к лету 2027</div>
+              <h3 style={{ marginTop: 8 }}>{training ? "Растяжка 10 минут после силовой" : new Date().getDay() === 0 ? "Сегодня отдых" : "Растяжка на шпагат"}</h3>
+              <div className="small muted" style={{ marginTop: 6 }}>Этап «{ph?.name}» · {training ? "4 упражнения по 30 с" : new Date().getDay() === 0 ? "занятие — во вторник" : "25–35 минут"}</div>
+            </Link>
+          );
+        })()}
         <button className="card" style={{ textAlign: "left", cursor: "pointer", color: "inherit" }} onClick={setSteps}>
           <div className="eyebrow">Шаги</div>
           <div className="row between" style={{ marginTop: 8 }}><span className="kpi num">{num(stepsNow)}</span><span className="small muted">цель {num(sGoal)}</span></div>

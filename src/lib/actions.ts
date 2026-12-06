@@ -3,8 +3,13 @@ import { DISHES, macrosOf, PLANS, PRODUCTS, sumMacros, tagsOf } from "./data";
 import { insert, Row } from "./db";
 import { Profile, planDayIndex } from "./nutrition";
 
-export function planMeals(profile: Profile, date: string) {
-  return PLANS[profile.plan_key].days[planDayIndex(profile, date)].meals;
+/** Меню дня: для дня с тренировкой — второе меню (больше углеводов, у Вити — перекус) */
+export function planDay(profile: Profile, date: string, training: boolean) {
+  const plan = PLANS[profile.plan_key];
+  return (training ? plan.daysTrain : plan.days)[planDayIndex(profile, date)];
+}
+export function planMeals(profile: Profile, date: string, training: boolean) {
+  return planDay(profile, date, training).meals;
 }
 
 export function dishTitle(ids: string[]) {
@@ -12,8 +17,8 @@ export function dishTitle(ids: string[]) {
 }
 
 /** Записать приём пищи «как в плане» */
-export async function logPlanMeal(profile: Profile, date: string, mealName: string, factor = 1) {
-  const m = planMeals(profile, date).find((x) => x.meal === mealName);
+export async function logPlanMeal(profile: Profile, date: string, mealName: string, training: boolean, factor = 1) {
+  const m = planMeals(profile, date, training).find((x) => x.meal === mealName);
   if (!m) return;
   const items = m.items.map((it) => {
     const amount = Math.round(it.amount * factor * (PRODUCTS[it.key]?.pieceGrams ? 1 : 1));

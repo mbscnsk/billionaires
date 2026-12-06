@@ -1,12 +1,17 @@
 // Сессия: кто вошёл, его профиль и нормы
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { MODE, list, setDbUser, supabase, upsert, useTable } from "./db";
-import { defaultProfile, Profile, targets, Targets, DEFAULT_SETTINGS } from "./nutrition";
+import { MODE, list, remove, setDbUser, supabase, upsert, useTable } from "./db";
+import { defaultProfile, Profile, targets, Targets, DEFAULT_SETTINGS, workoutFor } from "./nutrition";
+import { iso } from "./dates";
 import { PLANS, Plan } from "./data";
 
 type Ctx = {
   userId: string | null; email: string | null; profile: Profile | null; plan: Plan | null;
   weight: number | null; t: Targets | null; ready: boolean;
+  /** Тип дня: с тренировкой или без. По умолчанию — по расписанию, можно переключить на любую дату */
+  isTraining: (date: string) => boolean;
+  setTraining: (date: string, on: boolean) => Promise<void>;
+  targetsFor: (date: string) => Targets | null;
   saveProfile: (p: Partial<Profile>) => Promise<void>;
   signOut: () => Promise<void>; localLogin: (key: "masha" | "vitya") => void;
 };
@@ -69,7 +74,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [body.rows]);
 
   const plan = profile ? PLANS[profile.plan_key] : null;
-  const t = profile ? targets(profile, weight) : null;
+
+  // Тип дня: отметки пользователя поверх расписания тренировок
+  const modes = useTable("day_mode");
+  const isTraining = useCallback((date: string) => {
+    const r = modes.rows.find((x) => x.date === date);
+    if (r) return !!r.training;
+    return profile ? workoutFor(profile, date) !== null : false;
+  }, [modes.rows, profile]);
+  const setTraining = async (date: string, on: boolean) => {
+    if (!profile) return;
+    const r = modes.rows.find((x) => x.date === date);
+    const byPlan = workoutFor(profile, date) !== null;
+    if (on === byPlan) { if (r) await remove("day_mode", r.id); return; }
+    await upsert("day_mode", { id: r?.id ?? `${profile.id}:${date}`, date, training: on } as any);
+  };
+  const targetsFor = (date: string) => (profile ? targets(profile, weight, isTraining(date)) : null);
+  const t = targetsFor(iso());
 
   const saveProfile = async (patch: Partial<Profile>) => {
     if (!userId) return;
@@ -88,5 +109,5 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setDbUser(id); setReady(false); setUserId(id);
   };
 
-  return <C.Provider value={{ userId, email, profile, plan, weight, t, ready, saveProfile, signOut, localLogin }}>{children}</C.Provider>;
+  return <C.Provider value={{ userId, email, profile, plan, weight, t, ready, saveProfile, signOut, localLogin, isTraining, setTraining, targetsFor }}>{children}</C.Provider>;
 }

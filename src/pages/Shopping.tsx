@@ -4,7 +4,7 @@ import { Icon } from "../components/ui";
 import { PLANS, PRODUCTS } from "../lib/data";
 import { insert, remove, upsert, useTable } from "../lib/db";
 import { addDays, mondayOf, iso, ru, num } from "../lib/dates";
-import { planDayIndex } from "../lib/nutrition";
+import { planDayIndex, workoutFor } from "../lib/nutrition";
 import { useSession } from "../lib/session";
 
 const DEPTS = ["Мясо и рыба", "Молочное и яйца", "Крупы, хлеб", "Овощи", "Фрукты и ягоды", "Прочее"];
@@ -19,7 +19,7 @@ function qty(key: string, total: number) {
 }
 
 export default function Shopping() {
-  const { profile } = useSession();
+  const { profile, isTraining } = useSession();
   // В воскресенье по умолчанию показываем следующую неделю — закупка обычно на неё
   const [weekShift, setWeekShift] = useState(new Date().getDay() === 0 ? 1 : 0);
   const [both, setBoth] = useState(true);
@@ -34,10 +34,14 @@ export default function Shopping() {
     for (let i = 0; i < 7; i++) {
       const date = addDays(monday, i);
       const idx = planDayIndex(profile, date);
-      for (const k of keys) for (const m of PLANS[k].days[idx].meals) for (const it of m.items) res[it.key] = (res[it.key] || 0) + it.amount;
+      // Свой тип дня — по отметкам, у второго человека — по расписанию тренировок
+      for (const k of keys) {
+        const tr = k === profile.plan_key ? isTraining(date) : workoutFor(profile, date) !== null;
+        for (const m of (tr ? PLANS[k].daysTrain : PLANS[k].days)[idx].meals) for (const it of m.items) res[it.key] = (res[it.key] || 0) + it.amount;
+      }
     }
     return res;
-  }, [profile, both, monday]);
+  }, [profile, both, monday, isTraining]);
 
   if (!profile) return null;
   const checked = (key: string) => checks.rows.find((r) => r.key === key)?.checked;

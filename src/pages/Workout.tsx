@@ -4,15 +4,18 @@ import { Icon, Sheet, toast } from "../components/ui";
 import { EXERCISES } from "../lib/data";
 import { insert, update, useTable } from "../lib/db";
 import { iso, num, ru } from "../lib/dates";
-import { programWeek, progressionFor, setsCount, workoutFor } from "../lib/nutrition";
+import { programWeek, progressionFor, setsCount, workoutKeyFor } from "../lib/nutrition";
+import { Link } from "react-router-dom";
+import { Rich } from "../components/ui";
 import { useSession } from "../lib/session";
 
 type SetRec = { reps: string; kg: string; done: boolean };
 
 export default function Workout() {
-  const { profile, plan } = useSession();
+  const { profile, plan, isTraining } = useSession();
   const date = iso();
-  const todayKey = profile ? workoutFor(profile, date) : null;
+  const training = isTraining(date);
+  const todayKey = profile ? workoutKeyFor(profile, date, training) : null;
   const [key, setKey] = useState<string>(todayKey || "A");
   const log = useTable("workout_log", {}, { order: "date" });
   const week = profile ? programWeek(profile, date) : 1;
@@ -71,6 +74,7 @@ export default function Workout() {
     <div className="fadeIn">
       <div className="eyebrow">Неделя {week} из 8 · {prog.sets} подхода · отдых {prog.rest}</div>
       <h1 style={{ margin: "6px 0 14px" }}>Тренировка {workout.title}</h1>
+      {!training && <div className="note tip" style={{ marginBottom: 14 }}>Сегодня день без силовой — день восстановления. {plan.stretch ? <>Сделайте <Link to="/stretch">растяжку на шпагат</Link> и прогуляйтесь.</> : "Быстрая ходьба 30 минут и сон."} Если решили тренироваться сегодня — переключите день на «С тренировкой» на главной: меню и норма подстроятся.</div>}
       <div className="chips" style={{ marginBottom: 14 }}>
         {plan.workouts.map((w) => <button key={w.key} className={"chip" + (w.key === key ? " on" : "")} onClick={() => setKey(w.key)}>{w.title.split(" ")[0]}{w.key === todayKey ? " · сегодня" : ""}</button>)}
       </div>
@@ -107,8 +111,10 @@ export default function Workout() {
       ))}
 
       <details className="card">
-        <summary style={{ cursor: "pointer" }}><b>Заминка 5 минут</b></summary>
-        <ul className="small muted">{EXERCISES.cooldown.map((w) => <li key={w}>{w}</li>)}</ul>
+        <summary style={{ cursor: "pointer" }}><b>Заминка 5–10 минут</b></summary>
+        {plan.stretch
+          ? <><ul className="small muted">{plan.stretch.after.map((w) => <li key={w.name}>{w.name} — {w.dose}</li>)}</ul><Link className="small" to="/stretch">Техника — в разделе «Растяжка» →</Link></>
+          : <ul className="small muted">{EXERCISES.cooldown.map((w) => <li key={w}>{w}</li>)}</ul>}
       </details>
 
       <button className="btn primary block section" onClick={async () => { await persist(sets, true); toast("Тренировка сохранена. Отлично!"); }}>
@@ -123,6 +129,16 @@ export default function Workout() {
               <div className="sub">{ru(r.date)} · {Object.values(r.sets || {}).flat().filter((s: any) => s.done).length} подходов</div></div></div>
           ))}</div>
         ) : <div className="muted small">Здесь появятся выполненные тренировки.</div>}
+      </div>
+
+      {plan.stretch && <Link to="/stretch" className="card lux section" style={{ display: "block", color: "inherit" }}><div className="eyebrow">Шпагат к лету 2027</div><h3 style={{ marginTop: 6 }}>Растяжка: упражнения этапа, таймер и прогресс →</h3></Link>}
+
+      <div className="sectionTitle"><h2>Восстановление</h2></div>
+      <div className="card">
+        <ul style={{ margin: 0, paddingLeft: 18 }}>{plan.recovery.map((r) => <li key={r} className="small" style={{ marginBottom: 6 }}><Rich text={r} /></li>)}</ul>
+        <div className="eyebrow" style={{ marginTop: 12 }}>Признаки, что вы не восстанавливаетесь</div>
+        <ul className="small muted" style={{ paddingLeft: 18 }}>{plan.recoverySigns.map((r) => <li key={r}>{r}</li>)}</ul>
+        <div className="note warn">{plan.recoveryDo}</div>
       </div>
 
       <div className="sectionTitle"><h2>Неделя</h2></div>

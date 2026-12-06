@@ -43,7 +43,14 @@ Deno.serve(async (req) => {
     if (!subs?.length) continue;
     const dayIdx = (((daysBetween(date, pr.start_date || "2026-12-07")) % 14) + 14) % 14;
     const workoutDays: number[] = s.workoutDays || [1, 3, 5];
-    const wIdx = workoutDays.indexOf(wd);
+    // Тип дня: отметка пользователя важнее расписания
+    const { data: dm } = await sb.from("day_mode").select("training").eq("user_id", pr.id).eq("date", date);
+    const training: boolean = dm?.length ? !!dm[0].training : workoutDays.includes(wd);
+    // Какая силовая: по расписанию или ближайшая следующая, если день перенесён
+    let wIdx = -1;
+    if (training) for (let i = 0; i < 7 && wIdx < 0; i++) wIdx = workoutDays.indexOf((wd + i) % 7);
+    if (training && wIdx < 0) wIdx = 0;
+    const day = (training ? plan.daysTrain : plan.days)[dayIdx];
     const msgs: { kind: string; slot: string; title: string; body: string; url: string }[] = [];
 
     const diary = async () => (await sb.from("diary").select("meal,kcal").eq("user_id", pr.id).eq("date", date)).data ?? [];
@@ -51,15 +58,15 @@ Deno.serve(async (req) => {
 
     // Приёмы пищи
     if (s.meals?.on) for (const [meal, t] of Object.entries<string>(s.meals.times || {})) {
-      if (!due(t, min)) continue;
+      if (!due(t, min) || !day[meal]) continue; // перекус у Вити — только в день тренировки
       const d = await diary();
       if (d.some((r: any) => r.meal === meal)) continue;
-      msgs.push({ kind: "meal", slot: meal, title: `${meal} 🍽`, body: `По плану: ${plan.days[dayIdx][meal] ?? "см. меню"}`, url: "/diary" });
+      msgs.push({ kind: "meal", slot: meal, title: `${meal} 🍽`, body: `По плану: ${day[meal]}`, url: "/diary" });
     }
     // Вода
     if (s.water?.on && min >= toMin(s.water.from) && min <= toMin(s.water.to) && (min - toMin(s.water.from)) % s.water.everyMin < WINDOW) {
       const w = await water();
-      const goal = plan.waterMl + (wIdx >= 0 ? plan.waterTrainingMl : 0);
+      const goal = plan.waterMl + (training ? plan.waterTrainingMl : 0);
       if (w < goal) msgs.push({ kind: "water", slot: String(Math.floor(min / WINDOW)), title: "Стакан воды 💧", body: `Сегодня ${w} из ${goal} мл`, url: "/water" });
     }
     // БАДы
@@ -74,8 +81,11 @@ Deno.serve(async (req) => {
       }
     }
     // Тренировка
-    if (s.workout?.on && wIdx >= 0 && due(s.workout.time, min))
-      msgs.push({ kind: "workout", slot: "1", title: "Тренировка сегодня 💪", body: `${plan.workouts["ABC"[wIdx]]}. Разминка — 5 минут.`, url: "/workout" });
+    if (s.workout?.on && training && due(s.workout.time, min))
+      msgs.push({ kind: "workout", slot: "1", title: "Тренировка сегодня 💪", body: `${plan.workouts["ABC"[wIdx]]}. Разминка — 5 минут, после — растяжка.`, url: "/workout" });
+    // Растяжка на шпагат в дни без силовой (кроме воскресенья)
+    if (s.workout?.on && plan.stretch && !training && wd !== 0 && due(s.workout.time, min))
+      msgs.push({ kind: "stretch", slot: "1", title: "Растяжка на шпагат 🤸‍♀️", body: "25–35 минут: разминка и упражнения этапа. Отметьте занятие на сайте.", url: "/stretch" });
     // Взвешивание
     if (s.weigh?.on && wd === s.weigh.weekday && due(s.weigh.time, min))
       msgs.push({ kind: "weigh", slot: "1", title: "Взвешивание ⚖️", body: "Утром натощак, после туалета. Запишите вес и талию.", url: "/body" });
@@ -84,7 +94,7 @@ Deno.serve(async (req) => {
       const d = await diary();
       const kcal = Math.round(d.reduce((a: number, r: any) => a + (r.kcal || 0), 0));
       const w = await water();
-      msgs.push({ kind: "summary", slot: "1", title: "Итог дня ✨", body: `Съедено ${kcal} из ${plan.kcal} ккал, вода ${w} мл. Не забудьте отметить ужин и БАДы.`, url: "/stats" });
+      msgs.push({ kind: "summary", slot: "1", title: "Итог дня ✨", body: `Съедено ${kcal} из ${training ? plan.kcalTrain : plan.kcal} ккал, вода ${w} мл. Не забудьте отметить ужин и БАДы.`, url: "/stats" });
     }
 
     for (const m of msgs) {

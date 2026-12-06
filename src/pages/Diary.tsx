@@ -4,19 +4,22 @@ import { AddFood } from "../components/AddFood";
 import { Icon, Sheet, toast } from "../components/ui";
 import { dishTitle, logPlanMeal, planMeals, totals } from "../lib/actions";
 import { remove, Row, update, useTable } from "../lib/db";
+import { DayModeSwitch } from "../components/DayMode";
 import { addDays, human, iso, num, ru } from "../lib/dates";
 import { useSession } from "../lib/session";
 
 export const ate = (sex?: string) => (sex === "m" ? "Съел" : "Съела");
 
 export default function Diary() {
-  const { profile, t } = useSession();
+  const { profile, targetsFor, isTraining } = useSession();
   const [date, setDate] = useState(iso());
   const diary = useTable("diary", { date }, { order: "created_at" });
   const [add, setAdd] = useState<string | null>(null);
   const [edit, setEdit] = useState<Row | null>(null);
-  if (!profile || !t) return null;
-  const meals = planMeals(profile, date);
+  if (!profile) return null;
+  const training = isTraining(date);
+  const t = targetsFor(date)!;
+  const meals = planMeals(profile, date, training);
   const all = totals(diary.rows);
 
   return (
@@ -26,6 +29,7 @@ export default function Diary() {
         <div style={{ textAlign: "center" }}><div className="eyebrow">{ru(date)}</div><h1 style={{ fontSize: 30 }}>{human(date)}</h1></div>
         <button className="iconBtn" onClick={() => setDate(addDays(date, 1))} aria-label="Вперёд"><Icon.right /></button>
       </div>
+      <DayModeSwitch date={date} />
 
       <div className="card lux">
         <div className="row between wrap" style={{ gap: 12 }}>
@@ -65,8 +69,8 @@ export default function Diary() {
                 </div>
               )}
               <div className="row wrap" style={{ marginTop: 12 }}>
-                {!rows.length && <button className="btn primary sm" onClick={async () => { await logPlanMeal(profile, date, m.meal); toast("Записано по плану"); }}><Icon.check /> {ate(profile.sex)} по плану</button>}
-                {!rows.length && <button className="btn sm ghost" onClick={async () => { await logPlanMeal(profile, date, m.meal, 0.5); toast("Записана половина порции"); }}>Половину</button>}
+                {!rows.length && <button className="btn primary sm" onClick={async () => { await logPlanMeal(profile, date, m.meal, training); toast("Записано по плану"); }}><Icon.check /> {ate(profile.sex)} по плану</button>}
+                {!rows.length && <button className="btn sm ghost" onClick={async () => { await logPlanMeal(profile, date, m.meal, training, 0.5); toast("Записана половина порции"); }}>Половину</button>}
                 <button className="btn sm" onClick={() => setAdd(m.meal)}><Icon.plus /> Добавить</button>
               </div>
             </div>

@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "billionaires", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5173 }
+    { "name": "site-v2", "runtimeExecutable": "/bin/sh", "runtimeArgs": ["-c", "cd \"$HOME/Личное/Частные проекты/Сайт питания/3 Сайт (код)\" && exec npm run dev"], "port": 5173 }
   ]
 }

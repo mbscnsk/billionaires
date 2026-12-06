@@ -34,7 +34,8 @@ export function defaultProfile(id: string, planKey: "masha" | "vitya"): Profile 
   const p = PLANS[planKey];
   const s = structuredClone(DEFAULT_SETTINGS);
   if (planKey === "vitya") {
-    delete (s.meals.times as any)["Перекус"];
+    // Перекус у Вити — только в день тренировки, за 1–1,5 часа до неё
+    (s.meals.times as any)["Перекус"] = "16:30";
   }
   return {
     id, name: p.name, plan_key: planKey, sex: p.sex, age: p.age, height: p.height,
@@ -48,21 +49,20 @@ export function bmr(w: number, h: number, age: number, sex: "f" | "m") {
 
 export type Targets = { kcal: number; p: number; f: number; c: number; bmr: number; tdee: number; water: number };
 
-/** Норма на текущий вес. Если вес не менялся — ровно как в документе. */
-export function targets(profile: Profile, weight: number | null): Targets {
+/** Норма на текущий вес и тип дня (с тренировкой или без). Если вес не менялся — ровно как в документе. */
+export function targets(profile: Profile, weight: number | null, training = false): Targets {
   const plan = PLANS[profile.plan_key];
   const w = weight ?? profile.start_weight;
   const b = bmr(w, profile.height, profile.age, profile.sex);
-  const tdee = b * 1.375;
+  const tdee = b * 1.3 + (training ? plan.trainKcal : 0); // день без тренировки — ×1,3; тренировка добавляет расход
   const water = Math.round((w * 30) / 50) * 50;
-  if (Math.abs(w - plan.weight) < 0.5) return { kcal: plan.kcal, p: plan.p, f: plan.f, c: plan.c, bmr: b, tdee, water };
+  const n = training ? plan.train : { kcal: plan.kcal, p: plan.p, f: plan.f, c: plan.c };
+  if (Math.abs(w - plan.weight) < 0.5) return { ...n, bmr: b, tdee, water };
   let kcal: number;
-  if (plan.goal === "lose") kcal = Math.max(profile.sex === "f" ? 1400 : 1600, Math.round((tdee * 0.83) / 10) * 10);
+  if (plan.goal === "lose") kcal = Math.max(profile.sex === "f" ? 1400 : 1600, Math.round((tdee * 0.83) / (training ? 50 : 10)) * (training ? 50 : 10));
   else kcal = Math.round(tdee / 50) * 50;
-  const p = plan.p;
-  const f = plan.f;
-  const c = Math.round((kcal - 4 * p - 9 * f) / 4);
-  return { kcal, p, f, c, bmr: b, tdee, water };
+  const c = Math.round((kcal - 4 * n.p - 9 * n.f) / 4);
+  return { kcal, p: n.p, f: n.f, c, bmr: b, tdee, water };
 }
 
 /** Номер дня меню (0–13) для даты */
@@ -83,6 +83,30 @@ export function workoutFor(profile: Profile, date: string): string | null {
   const days = profile.settings?.workoutDays ?? DEFAULT_SETTINGS.workoutDays;
   const i = days.indexOf(weekday(date));
   return i >= 0 ? "ABC"[i] : null;
+}
+
+/** Какая силовая в день с тренировкой: по расписанию, а если день перенесён — ближайшая следующая по расписанию */
+export function workoutKeyFor(profile: Profile, date: string, training: boolean): string | null {
+  if (!training) return null;
+  for (let i = 0; i < 7; i++) {
+    const k = workoutFor(profile, addDays(date, i));
+    if (k) return k;
+  }
+  return "A";
+}
+
+/** Неделя от старта плана без ограничения (для растяжки) */
+export function weekFromStart(profile: Profile, date: string = iso()): number {
+  return Math.floor(Math.max(0, diffDays(date, profile.start_date || PLAN_START)) / 7) + 1;
+}
+
+/** Этап растяжки по неделе от старта; после последнего этапа — поддержание на последнем */
+export function stretchPhase(plan: Plan, week: number) {
+  const ph = plan.stretch?.phases ?? [];
+  return ph.find((p) => {
+    const [a, b] = p.weeks.split("–").map(Number);
+    return week >= a && week <= (b || a);
+  }) ?? ph[ph.length - 1] ?? null;
 }
 
 export function progressionFor(plan: Plan, week: number) {

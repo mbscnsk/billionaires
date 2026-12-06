@@ -78,6 +78,8 @@ export async function insert(table: string, row: Partial<Row>): Promise<Row> {
 }
 
 export async function upsert(table: string, row: Row): Promise<Row> {
+  // Личные таблицы: строка принадлежит текущему пользователю (иначе локальный режим её не увидит)
+  if (!SHARED_TABLES.has(table) && table !== "profiles" && !row.user_id && currentUser) row = { ...row, user_id: currentUser };
   if (supabase) {
     const { data, error } = await supabase.from(table).upsert(row).select().single();
     if (error) throw error;

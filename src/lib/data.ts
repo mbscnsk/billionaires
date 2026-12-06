@@ -13,6 +13,13 @@ export type PlanItem = { key: string; amount: number };
 export type PlanMeal = { meal: string; dishes: string[]; items: PlanItem[]; kcal: number; p: number; f: number; c: number };
 export type PlanDay = { meals: PlanMeal[]; kcal: number; p: number; f: number; c: number };
 export type Workout = { key: string; title: string; exercises: { name: string; reps: string }[] };
+export type Norm = { kcal: number; p: number; f: number; c: number };
+export type StretchItem = { name: string; dose: string };
+export type Stretch = {
+  goal: string[]; phases: { weeks: string; dates: string; name: string; freq: string; items: StretchItem[] }[];
+  after: StretchItem[]; tech: Record<string, string>; safety: string[]; test: string[];
+};
+/** kcal/p/f/c — норма дня без тренировки, train — норма дня с тренировкой; days / daysTrain — два меню */
 export type Plan = {
   key: "masha" | "vitya"; name: string; sex: "f" | "m"; age: number; height: number; weight: number;
   goalWeight: number; finalWeight: number; goal: "lose" | "maintain"; kcal: number; p: number; f: number; c: number;
@@ -20,6 +27,8 @@ export type Plan = {
   progression: { weeks: string; sets: string; rest: string; note: string }[];
   week: { day: string; what: string }[]; water: { time: string; what: string; ml: number }[];
   rules: string[]; doctor: string[]; tests: string[]; steps: number[]; gastritis: boolean;
+  train: Norm; avgKcal: number; trainKcal: number; daysTrain: PlanDay[];
+  recovery: string[]; recoverySigns: string[]; recoveryDo: string; stretch: Stretch | null;
 };
 
 export const PRODUCTS = productsJson as unknown as Record<string, Product>;
