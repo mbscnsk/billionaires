@@ -6,7 +6,7 @@ const VAPID = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
 export async function registerSW() {
   if (!("serviceWorker" in navigator)) return null;
   try {
-    return await navigator.serviceWorker.register("/sw.js");
+    return await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
   } catch (e) {
     console.warn("SW не зарегистрирован", e);
     return null;

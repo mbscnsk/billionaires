@@ -1,6 +1,8 @@
 // Service worker: офлайн-кэш оболочки сайта и приём push-уведомлений
-const CACHE = "billionaires-v1";
-const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png"];
+const CACHE = "billionaires-v2";
+// Пути относительно папки, где лежит sw.js (корень сайта или /billionaires/)
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png"];
+const inScope = (u) => new URL(String(u || "").replace(/^\//, ""), self.registration.scope).href;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -24,7 +26,7 @@ self.addEventListener("fetch", (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy));
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || caches.match("/index.html")))
+      .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
   );
 });
 
@@ -36,10 +38,10 @@ self.addEventListener("push", (e) => {
   e.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
+      icon: "./icons/icon-192.png",
+      badge: "./icons/icon-192.png",
       tag: data.tag || undefined,
-      data: { url: data.url || "/" },
+      data: { url: inScope(data.url) },
     })
   );
 });
@@ -47,7 +49,7 @@ self.addEventListener("push", (e) => {
 // Нажатие на уведомление — открыть нужный раздел
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "/";
+  const url = (e.notification.data && e.notification.data.url) || inScope("");
   e.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       for (const c of list) { if ("focus" in c) { c.navigate(url); return c.focus(); } }
