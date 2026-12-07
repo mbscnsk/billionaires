@@ -1,4 +1,5 @@
 // Экран «Сегодня»: калории, БЖУ, вода, следующий приём пищи, тренировка, БАДы
+import { PushPrompt } from "../components/PushPrompt";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AddFood, mealByTime } from "../components/AddFood";
@@ -86,6 +87,7 @@ export default function Today() {
         </div>
         <ThemeButton className="mobileOnly" />
       </div>
+      <PushPrompt />
       <DayModeSwitch date={date} />
 
       <div className="grid gHero">

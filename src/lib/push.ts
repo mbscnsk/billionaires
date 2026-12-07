@@ -52,5 +52,5 @@ export async function enablePush(): Promise<PushState> {
 
 export async function testNotification() {
   const reg = await navigator.serviceWorker.ready;
-  await reg.showNotification("Billionaires", { body: "Так будут выглядеть напоминания 💧", icon: "/icons/icon-192.png" });
+  await reg.showNotification("Billionaires", { body: "Так будут выглядеть напоминания 💧", icon: `${import.meta.env.BASE_URL}icons/icon-192.png` });
 }
