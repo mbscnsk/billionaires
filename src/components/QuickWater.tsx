@@ -36,79 +36,108 @@ function newToken() {
   return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+const SHORTCUTS = [
+  { file: "Вода 250", label: "+250 мл", note: "стакан" },
+  { file: "Вода 500", label: "+500 мл", note: "бутылка" },
+  { file: "Сколько воды", label: "Сколько выпито", note: "без записи" },
+];
+
 export function QuickWater() {
   const { profile, saveProfile } = useSession();
   const [check, setCheck] = useState<string | null>(null);
+  const [manual, setManual] = useState(false);
   if (!profile) return null;
   const cloud = MODE === "cloud";
   const token = profile.quick_token;
-  const link = (ml: number) => `${FN_URL}?t=${token}&ml=${ml}`;
+  const base = `${FN_URL}?t=${token}`;
 
   const create = async () => {
-    if (token && !confirm("Старая ссылка перестанет работать — команды на телефоне нужно будет обновить. Продолжить?")) return;
+    if (token && !confirm("Старая ссылка перестанет работать — команды на телефоне нужно будет добавить заново. Продолжить?")) return;
     await saveProfile({ quick_token: newToken() });
     setCheck(null);
     toast("Личная ссылка готова");
   };
-  const copy = async (ml: number) => {
-    try { await navigator.clipboard.writeText(link(ml)); toast("Ссылка скопирована"); }
-    catch { prompt("Скопируйте ссылку:", link(ml)); }
+  const copy = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch { prompt("Скопируйте ссылку:", text); return false; }
+  };
+  // Скопировать личную ссылку и открыть файл команды: iPhone предложит добавить её в «Команды»
+  const add = async (file: string) => {
+    await copy(base);
+    toast("Ссылка скопирована — вставьте её, когда «Команды» спросят");
+    setTimeout(() => { location.href = `${import.meta.env.BASE_URL}shortcuts/${encodeURIComponent(file)}.shortcut`; }, 400);
   };
   const test = async () => {
-    try { setCheck(await (await fetch(`${FN_URL}?t=${token}`)).text()); }
+    try { setCheck(await (await fetch(base)).text()); }
     catch { setCheck("Нет связи с сервером"); }
   };
 
   return (
     <>
-      <div className="sectionTitle"><h2>Вода без входа в приложение</h2></div>
+      <div className="sectionTitle"><h2>Виджет воды на экране «Домой»</h2></div>
       <div className="card">
         <p className="small" style={{ marginTop: 0 }}>
-          Кнопка «+250 мл» прямо на экране «Домой», на экране блокировки, на кнопке действия или голосом через Siri: нажали — вода записалась сюда, приложение не открывается.
-          Делается через приложение «Команды» на iPhone, один раз, 3 минуты.
+          Кнопки «+250 мл» и «+500 мл» на экране «Домой», на экране блокировки или голосом через Siri: нажали — вода записалась сюда,
+          на экране появилось «Сегодня … из … мл». Сайт открывать не нужно.
         </p>
 
         {!cloud ? (
-          <div className="note warn">
-            Заработает после подключения облака: сейчас записи хранятся только в этом браузере, и снаружи их не записать.
-            Пока можно сделать команду, которая отмечает воду в приложении «Здоровье» (шаг 4 ниже без шагов 2–3).
-          </div>
+          <div className="note warn">Работает после входа по почте: в демо-режиме записи хранятся только в этом браузере.</div>
         ) : !token ? (
-          <button className="btn primary block" onClick={create}>Создать личную ссылку</button>
+          <button className="btn primary block" onClick={create}>Шаг 1. Создать личную ссылку</button>
         ) : (
           <div className="stack">
+            <div className="eyebrow">Шаг 1. Добавьте кнопки в «Команды» — с iPhone, по одной</div>
             <div className="row wrap" style={{ gap: 6 }}>
-              <button className="btn sm primary" onClick={() => copy(250)}>Скопировать ссылку «+250 мл»</button>
-              <button className="btn sm" onClick={() => copy(500)}>«+500 мл»</button>
-              <button className="btn sm ghost" onClick={test}>Проверить</button>
+              {SHORTCUTS.map((sc) => (
+                <button key={sc.file} className={"btn sm" + (sc.file === "Вода 250" ? " primary" : "")} onClick={() => add(sc.file)}>
+                  Добавить «{sc.label}» <span className="muted">· {sc.note}</span>
+                </button>
+              ))}
+            </div>
+            <ol className="small" style={{ paddingLeft: 18, margin: 0 }}>
+              <li>Нажмите кнопку. Если Safari спросит «Загрузить?» — «Загрузить», затем откройте файл (значок ↓ в адресной строке).</li>
+              <li>Откроются «Команды» → «Настроить команду». В поле ссылки нажмите и выберите «Вставить» — сайт уже скопировал вашу ссылку.</li>
+              <li>«Добавить команду». Готово — повторите для следующей кнопки.</li>
+            </ol>
+            <div className="row wrap" style={{ gap: 6 }}>
+              <button className="btn sm ghost" onClick={test}>Проверить ссылку</button>
+              <button className="btn sm ghost" onClick={async () => { if (await copy(base)) toast("Ссылка скопирована"); }}>Скопировать ссылку</button>
             </div>
             {check && <div className="note tip">{check}</div>}
-            <div className="tiny dim">Ссылка личная: по ней можно записать воду в ваш дневник, больше ничего. Не пересылайте её. Если попала не туда — <a href="#" onClick={(e) => { e.preventDefault(); create(); }}>создать новую</a>.</div>
+            <div className="tiny dim">Ссылка личная: по ней можно только записать воду в ваш дневник. Не пересылайте её. Если попала не туда — <a href="#" onClick={(e) => { e.preventDefault(); create(); }}>создать новую</a>.</div>
           </div>
         )}
 
-        <div className="eyebrow" style={{ marginTop: 16 }}>Как сделать кнопку на iPhone</div>
+        <div className="eyebrow" style={{ marginTop: 16 }}>Шаг 2. Поставьте виджет</div>
         <ol className="small" style={{ paddingLeft: 18, margin: "8px 0 0" }}>
-          <li>Откройте приложение «Команды» → «+» (новая команда).</li>
-          <li>Добавьте действие «Получить содержимое URL» и вставьте скопированную ссылку.</li>
-          <li>Добавьте действие «Показать уведомление», в тексте выберите «Содержимое URL» — будет видно, сколько осталось.</li>
-          <li>По желанию: «Записать данные Здоровья» → Вода → 250 мл, чтобы вода была и в «Здоровье» (и на Apple Watch).</li>
-          <li>Назовите команду «Вода 250», выберите значок с каплей. Так же можно сделать «Вода 500».</li>
+          <li>На экране «Домой» удерживайте пустое место → «Изменить» (вверху слева) → «Добавить виджет».</li>
+          <li>Найдите «Команды» и выберите средний размер — в нём 4 кнопки.</li>
+          <li>Нажмите на поставленный виджет → «Папка» → выберите папку, где лежат «Вода 250», «Вода 500», «Сколько воды» (обычно «Все команды»; удобнее завести папку «Вода»).</li>
         </ol>
 
-        <div className="eyebrow" style={{ marginTop: 16 }}>Куда поставить</div>
+        <div className="eyebrow" style={{ marginTop: 16 }}>Ещё куда можно</div>
         <ul className="small" style={{ paddingLeft: 18, margin: "8px 0 0" }}>
-          <li><b>Экран «Домой»:</b> удерживайте пустое место → «Изменить» → «Добавить виджет» → «Команды» → выберите размер с нужными кнопками.</li>
-          <li><b>Экран блокировки и Пункт управления</b> (iOS 18 и новее): «Настроить» → «Добавить элемент управления» → «Команда» → «Вода 250».</li>
+          <li><b>Экран блокировки и Пункт управления</b> (iOS 18): «Настроить» → «Добавить элемент управления» → «Команда» → «Вода 250».</li>
           <li><b>Кнопка действия</b> (iPhone 15 Pro и новее): Настройки → Кнопка действия → Команда → «Вода 250».</li>
-          <li><b>Siri:</b> «Привет, Siri, вода 250».</li>
-          <li><b>Значок на иконке Billionaires</b> показывает, сколько стаканов осталось на сегодня, — если сайт добавлен на экран «Домой» и уведомления разрешены.</li>
+          <li><b>Siri:</b> «Привет, Siri, вода 250». <b>Apple Watch:</b> команды появятся в приложении «Команды» на часах.</li>
+          <li><b>Значок на иконке Billionaires</b> показывает, сколько стаканов осталось, — если сайт добавлен на экран «Домой» и уведомления разрешены.</li>
         </ul>
+
+        <button className="btn sm ghost" style={{ marginTop: 12 }} onClick={() => setManual(!manual)}>{manual ? "Скрыть" : "Не получилось? Собрать команду вручную"}</button>
+        {manual && (
+          <ol className="small" style={{ paddingLeft: 18, margin: "8px 0 0" }}>
+            <li>«Команды» → «+». Действие «Получить содержимое URL», в поле — ваша ссылка и в конце <code>&amp;ml=250</code>.</li>
+            <li>Действие «Показать уведомление», текст — «Содержимое URL».</li>
+            <li>По желанию: «Записать данные Здоровья» → Вода → 250 мл — вода будет и в «Здоровье».</li>
+            <li>Назовите «Вода 250», выберите значок с каплей.</li>
+          </ol>
+        )}
 
         <div className="eyebrow" style={{ marginTop: 16 }}>Напоминания</div>
         <p className="small muted" style={{ margin: "8px 0 0" }}>
-          Включаются в «Профиль → Уведомления → Вода»: раз в 60–150 минут, только если норма ещё не выпита. На iPhone нажатие открывает эту страницу;
-          на Android и компьютере в уведомлении есть кнопки «Выпил(а) 250 мл» и «+500 мл» — запись без открытия сайта.
+          Включаются в «Профиль → Уведомления → Вода»: раз в 60–150 минут, только если норма ещё не выпита. На Android и компьютере
+          в уведомлении есть кнопки «Выпил(а) 250 мл» и «+500 мл»; на iPhone нажатие открывает эту страницу.
         </p>
       </div>
     </>
