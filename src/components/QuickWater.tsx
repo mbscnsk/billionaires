@@ -61,11 +61,15 @@ export function QuickWater() {
     try { await navigator.clipboard.writeText(text); return true; }
     catch { prompt("Скопируйте ссылку:", text); return false; }
   };
-  // Скопировать личную ссылку и открыть файл команды: iPhone предложит добавить её в «Команды»
+  // Адрес файла команды на сайте
+  const fileUrl = (file: string) => `${location.origin}${import.meta.env.BASE_URL}shortcuts/${encodeURIComponent(file)}.shortcut`;
+  // Скопировать личную ссылку и открыть команду прямо в приложении «Команды» (без показа файла в Safari)
   const add = async (file: string) => {
     await copy(base);
     toast("Ссылка скопирована — вставьте её, когда «Команды» спросят");
-    setTimeout(() => { location.href = `${import.meta.env.BASE_URL}shortcuts/${encodeURIComponent(file)}.shortcut`; }, 400);
+    setTimeout(() => {
+      location.href = `shortcuts://import-shortcut?url=${encodeURIComponent(fileUrl(file))}&name=${encodeURIComponent(file)}`;
+    }, 400);
   };
   const test = async () => {
     try { setCheck(await (await fetch(base)).text()); }
@@ -96,10 +100,16 @@ export function QuickWater() {
               ))}
             </div>
             <ol className="small" style={{ paddingLeft: 18, margin: 0 }}>
-              <li>Нажмите кнопку. Если Safari спросит «Загрузить?» — «Загрузить», затем откройте файл (значок ↓ в адресной строке).</li>
-              <li>Откроются «Команды» → «Настроить команду». В поле ссылки нажмите и выберите «Вставить» — сайт уже скопировал вашу ссылку.</li>
+              <li>Нажмите кнопку и разрешите открыть «Команды».</li>
+              <li>«Команды» покажут «Настроить команду». В поле ссылки нажмите и выберите «Вставить» — сайт уже скопировал вашу ссылку.</li>
               <li>«Добавить команду». Готово — повторите для следующей кнопки.</li>
             </ol>
+            <div className="tiny dim">
+              Если «Команды» не открылись — скачайте файл и откройте его из «Файлы» → «Загрузки»:{" "}
+              {SHORTCUTS.map((sc, i) => (
+                <span key={sc.file}>{i ? " · " : ""}<a href={fileUrl(sc.file)} download={`${sc.file}.shortcut`} onClick={() => copy(base)}>{sc.file}</a></span>
+              ))}
+            </div>
             <div className="row wrap" style={{ gap: 6 }}>
               <button className="btn sm ghost" onClick={test}>Проверить ссылку</button>
               <button className="btn sm ghost" onClick={async () => { if (await copy(base)) toast("Ссылка скопирована"); }}>Скопировать ссылку</button>
