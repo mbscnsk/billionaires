@@ -14,7 +14,7 @@ export function Login() {
   const submit = async () => {
     if (!supabase) return;
     setMsg(null);
-    const r = mode === "in" ? await supabase.auth.signInWithPassword({ email, password: pass }) : await supabase.auth.signUp({ email, password: pass });
+    const r = mode === "in" ? await supabase.auth.signInWithPassword({ email, password: pass }) : await supabase.auth.signUp({ email, password: pass, options: { emailRedirectTo: location.origin + import.meta.env.BASE_URL } });
     if (r.error) setMsg(r.error.message.includes("Invalid login") ? "Неверная почта или пароль" : r.error.message);
     else if (mode === "up" && !r.data.session) setMsg("Проверьте почту — пришло письмо для подтверждения.");
   };

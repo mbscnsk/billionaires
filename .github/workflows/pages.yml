@@ -29,6 +29,10 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /billionaires/
+          # Публичные настройки облака (не секреты): Settings → Secrets and variables → Actions → Variables
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
       # Для прямых ссылок вида /billionaires/menu GitHub отдаёт 404.html — это та же страница сайта
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3

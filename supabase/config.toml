@@ -5,3 +5,14 @@ verify_jwt = false
 # Быстрая запись воды из «Команд» iPhone и кнопок уведомлений: защищена личным ключом в ссылке
 [functions.quick-log]
 verify_jwt = false
+
+# Вход на сайт: адрес на GitHub Pages; регистрация по почте и паролю с письмом-подтверждением
+# (после того как Маша и Витя зарегистрируются, регистрацию выключаем: enable_signup = false)
+[auth]
+site_url = "https://mbscnsk.github.io/billionaires/"
+additional_redirect_urls = ["https://mbscnsk.github.io/billionaires/", "http://localhost:5173"]
+enable_signup = true
+
+[auth.email]
+enabled = true
+enable_confirmations = true
