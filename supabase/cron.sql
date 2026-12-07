@@ -15,6 +15,8 @@ select cron.schedule('send-reminders', '*/5 * * * *', $$
       'Content-Type', 'application/json',
       'x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret')
     ),
-    body := '{}'::jsonb
+    body := '{}'::jsonb,
+    -- функция при «холодном» старте отвечает дольше 5 секунд (значение по умолчанию)
+    timeout_milliseconds := 30000
   );
 $$);
